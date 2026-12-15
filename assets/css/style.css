@@ -382,7 +382,8 @@ footer {
 
 .hero-panel {
   border: 1px solid var(--border-color);
-  background-color: var(--code-bg);
+  border-top: 2px solid var(--accent-color);
+  background-color: color-mix(in srgb, var(--accent-color) 4%, var(--code-bg));
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -406,7 +407,7 @@ footer {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: var(--accent-color);
 }
 
 .hero-panel-value {
@@ -433,7 +434,8 @@ footer {
 .home-section-header .section-title {
   margin: 0;
   border: none;
-  padding: 0;
+  border-left: 3px solid var(--accent-color);
+  padding: 0 0 0 0.65rem;
   font-size: 1.3rem;
 }
 
@@ -462,11 +464,12 @@ footer {
   flex-direction: column;
   justify-content: space-between;
   gap: 0.9rem;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .home-project-card:hover {
   border-color: var(--card-hover-border);
+  background-color: color-mix(in srgb, var(--accent-color) 3%, var(--card-bg));
 }
 
 .home-project-top {
@@ -524,6 +527,11 @@ footer {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
   color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.home-post-item:hover .home-post-date {
+  color: var(--accent-color);
 }
 
 .home-post-title {
