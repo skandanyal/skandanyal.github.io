@@ -649,20 +649,7 @@ footer {
   }
 }
 
-/* Custom styled bullets for hero / main list */
-ul.clean-list {
-  list-style-type: square;
-  padding-left: 1.2rem;
-  margin-bottom: 1.5rem;
-}
-
-ul.clean-list li {
-  margin-bottom: 0.5rem;
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 1rem;
-}
-
-/* Standalone Vertical Blocks */
+/* Custom styled bullets removed; standalone vertical blocks */
 
 hr.subtle-hr {
   border: none;
@@ -745,30 +732,6 @@ hr.subtle-hr {
 .highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il, .highlight .mb, .highlight .mx { color: #d19a66 !important; }
 .highlight .o, .highlight .ow { color: #56b6c2 !important; }
 .highlight .err { color: #e06c75 !important; }
-
-/* Copy Code Button styling */
-.copy-code-btn {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  background: transparent;
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
-  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
-  padding: 0.2rem 0.4rem;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  z-index: 10;
-}
-.copy-code-btn:hover {
-  color: var(--text-color);
-  border-color: var(--accent-color);
-}
-.copy-code-btn.copied {
-  color: var(--accent-color);
-  border-color: var(--accent-color);
-}
 
 /* Admonitions styling */
 .admonition {
@@ -1143,7 +1106,6 @@ hr.subtle-hr {
   max-width: 100%;
 }
 
-.math-block,
 .prose .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
