@@ -22,6 +22,9 @@ plugins:
   - jekyll-seo-tag
   - jekyll-github-metadata
 
+exclude:
+  - TODO.md
+
 collections:
   notes:
     output: true

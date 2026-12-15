@@ -19,13 +19,17 @@ layout: default
           {% if page.date %}
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
           {% endif %}
-          {% if page.tech %}
-            {% if page.date %}&bull;{% endif %}
-            {% for tech_tag in page.tech %}
-              <span class="blog-tag">{{ tech_tag }}</span>
-            {% endfor %}
+          {% if page.github_url %}
+            {% if page.date %} &bull; {% endif %}<a href="{{ page.github_url }}" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
           {% endif %}
         </div>
+        {% if page.tech %}
+          <div class="card-tech">
+            {% for tech_tag in page.tech %}
+              <span class="tech-tag">{{ tech_tag }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
       </header>
 
       <div class="prose">

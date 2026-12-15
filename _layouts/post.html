@@ -18,10 +18,11 @@ layout: default
         <div class="post-metadata">
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
           {% if page.tags %}
-            <br>
-            {% for tag in page.tags %}
-              <span class="blog-tag">{{ tag }}</span>
-            {% endfor %}
+            <div class="blog-item-tags">
+              {% for tag in page.tags %}
+                <span class="blog-tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
           {% endif %}
         </div>
       </header>
