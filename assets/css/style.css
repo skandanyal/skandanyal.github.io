@@ -97,6 +97,7 @@ html {
   background-color: var(--bg-color);
   color: var(--text-color);
   transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: clip;
 }
 
 body {
@@ -106,6 +107,7 @@ body {
   flex-direction: column;
   min-height: 100vh;
   padding-top: 64px; /* Ensure content clears fixed navbar */
+  overflow-x: clip;
 }
 
 /* Typography Elements */
@@ -1081,10 +1083,20 @@ hr.subtle-hr {
 }
 
 /* Math rendering wrapper */
-.math-block {
+.prose-content,
+.prose {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.math-block,
+.prose .katex-display {
   overflow-x: auto;
-  padding: 1rem 0;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.5rem 0;
   margin: 1.25em 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Responsive adjustments */
