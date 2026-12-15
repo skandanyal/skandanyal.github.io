@@ -368,15 +368,18 @@ footer {
 .hero-links a {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--accent-color);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 0.1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-color) 40%, transparent);
+  padding-bottom: 0.12rem;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .hero-links a:hover {
   color: var(--accent-color);
   border-color: var(--accent-color);
+  opacity: 0.85;
   text-decoration: none;
 }
 
