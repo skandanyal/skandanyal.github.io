@@ -304,11 +304,7 @@ footer {
 }
 
 /* Hero Section & Landing Page */
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: start;
+.hero {
   padding: 0.5rem 0 2.75rem;
   border-bottom: 1px solid var(--border-color);
 }
@@ -385,40 +381,33 @@ footer {
   text-decoration: none;
 }
 
-.hero-panel {
-  border: 1px solid var(--border-color);
-  border-top: 2px solid var(--accent-color);
-  background-color: color-mix(in srgb, var(--accent-color) 4%, var(--code-bg));
-  padding: 1.25rem;
+.hero-meta {
   display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.hero-panel-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  margin: 0 0 1.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-light);
   border-bottom: 1px solid var(--border-light);
 }
 
-.hero-panel-row:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
-.hero-panel-label {
+.hero-meta-item dt {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   color: var(--accent-color);
 }
 
-.hero-panel-value {
+.hero-meta-item dd {
+  margin: 0;
   font-size: 0.92rem;
   color: var(--text-color);
-  line-height: 1.45;
 }
 
 /* Home Sections */
@@ -562,14 +551,12 @@ footer {
 }
 
 @media (max-width: 768px) {
-  .hero-grid,
   .home-projects-grid,
   .home-post-item {
     grid-template-columns: 1fr;
   }
 
-  .hero-grid {
-    gap: 1.75rem;
+  .hero {
     padding-bottom: 2rem;
   }
 
