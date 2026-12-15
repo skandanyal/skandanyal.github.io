@@ -33,9 +33,7 @@ This is a <strong>danger</strong> callout. Reserve it for things that will break
 The HTML syntax is:
 
 ```html
-<div class="admonition tip">
-  Your message here.
-</div>
+<div class="admonition tip">Your message here.</div>
 ```
 
 ---
@@ -143,13 +141,13 @@ void saxpy(float a, const float *x, float *y, int n) {
 
 Tables are written in standard Markdown pipe syntax. Left-align columns with `:---`.
 
-| Optimization Level | Applied | Speedup vs Naive |
-| :--- | :--- | :--- |
-| O0 | Baseline | 1.0× |
-| O3 | Compiler auto-vectorization | 2.4× |
-| O3 + OpenMP | Multi-threading (12 threads) | 8.8× |
-| O3 + OpenMP + AVX-512 | Hand-written SIMD lanes | 18.2× |
-| O3 + OpenMP + AVX-512 + Blocking | Full cache hierarchy optimization | 31.5× |
+| Optimization Level               | Applied                           | speedup vs Naive |
+| :------------------------------- | :-------------------------------- | :--------------- |
+| O0                               | Baseline                          | 1.0×             |
+| O3                               | Compiler auto-vectorization       | 2.4×             |
+| O3 + OpenMP                      | Multi-threading (12 threads)      | 8.8×             |
+| O3 + OpenMP + AVX-512            | Hand-written SIMD lanes           | 18.2×            |
+| O3 + OpenMP + AVX-512 + Blocking | Full cache hierarchy optimization | 31.5×            |
 
 ---
 
@@ -161,7 +159,7 @@ Multi-paragraph blockquotes work too:
 
 > The goal of performance modeling is not to predict the future.
 >
-> It is to build a falsifiable hypothesis about *why* a program runs at the speed it does — and then use that hypothesis to guide optimization.
+> It is to build a falsifiable hypothesis about _why_ a program runs at the speed it does — and then use that hypothesis to guide optimization.
 
 ---
 
@@ -170,7 +168,7 @@ Multi-paragraph blockquotes work too:
 Standard inline formatting:
 
 - **Bold** with `**text**`
-- *Italic* with `*text*`
+- _Italic_ with `*text*`
 - **_Bold italic_** with `**_text_**`
 - `inline code` with backticks
 - ~~Strikethrough~~ with `~~text~~`
@@ -218,6 +216,7 @@ Footnotes are written inline in kramdown using `[^label]` and defined at the bot
 The arithmetic intensity ridge point[^2] is the single most important number when optimizing a kernel on a specific machine.
 
 [^1]: Footnote definitions can go anywhere in the document but are rendered at the bottom by the browser.
+
 [^2]: The ridge point is defined as $I_{\text{ridge}} = \pi / \beta$ — the arithmetic intensity at which the roofline transitions from memory-bound to compute-bound.
 
 ---

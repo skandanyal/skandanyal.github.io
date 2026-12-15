@@ -51,8 +51,39 @@
 
   {% include footer.html %}
 
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <!-- <script src="{{ '/assets/js/main.js' | relative_url }}"></script> -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const btn = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
 
+      function updateLabel(theme) {
+        if (!btn) return;
+        if (theme === "dark") btn.textContent = "Theme: Dark";
+        else if (theme === "light") btn.textContent = "Theme: Light";
+        else btn.textContent = mq.matches ? "Theme: Dark (Auto)" : "Theme: Light (Auto)";
+      }
+
+      updateLabel(localStorage.getItem("color-scheme"));
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          const current = root.getAttribute("data-theme") || (mq.matches ? "dark" : "light");
+          const next = current === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("color-scheme", next);
+          updateLabel(next);
+        });
+      }
+
+      mq.addEventListener("change", function () {
+        if (!localStorage.getItem("color-scheme")) {
+          updateLabel(null);
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>

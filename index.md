@@ -1,103 +1,105 @@
 ---
-layout: page
+layout: default
 title: Home
 ---
 
-<section class="hero-open">
-  <p class="hero-eyebrow">Systems • ML • Performance</p>
+<div class="container">
+  <section class="hero-grid">
+    <div class="hero-main">
+      <h1 class="hero-name">Skandan C Yalagach</h1>
+      <p class="hero-lead">
+        Systems and ML performance engineer building C++20 numerical software from first principles.
+      </p>
+      <p class="hero-desc">
+        I focus on CPU-first machine learning infrastructure, cache-aware kernels, and roofline-driven benchmarking—using hardware measurement rather than guesswork to guide design.
+      </p>
 
-  <h1 class="hero-name">Skandan C Yalagach</h1>
+      <div class="hero-actions">
+        <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary">Explore Projects</a>
+        <a href="{{ '/from_math_to_machines/' | relative_url }}" class="btn">Read Writing</a>
+      </div>
 
-  <p class="hero-desc">
-    Computer Science undergraduate interested in high-performance computing,
-    machine learning systems, and numerical optimization.
-  </p>
+      <nav class="hero-links" aria-label="External profiles">
+        <a href="https://github.com/skandanyal" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/skandan-cy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:skandanyalagach@gmail.com">Email</a>
+      </nav>
+    </div>
 
-  <p class="hero-desc">
-    I build <strong>C++</strong> software for performance critical machine learning
-     using benchmarking and performance analysis to guide design decisions.
-  </p>
-
-  <nav class="hero-links">
-    <a href="https://github.com/skandanyal" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://linkedin.com/in/skandan-cy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="mailto:skandanyalagach@gmail.com">Email</a>
-  </nav>
-</section>
-
-<!-- Main container to give the sections structured breathing room -->
-<div class="content-stream">
-
-  <section class="home-section">
-  <h2 class="section-title">About</h2>
-
-  <p class="section-body">
-    Based in <strong>Mysore, India</strong>.
-  </p>
-  <br>
-  <p class="section-body">
-    Pursuing a <strong>B.E. in Computer Science and Engineering (Artificial Intelligence & Machine Learning)</strong>,
-    August 2023 – Present.
-  </p>
-</section>
-
-  <section class="home-section">
-    <h2 class="section-title">Current Work</h2>
-    <ul class="clean-stream-list">
-      <!-- <li>Building <span class="text-contrast">Glacier.ML</span>, a CPU-focused machine learning framework in C++.</li> -->
-      <li>Building <strong>Glacier.ML</strong> - a CPU-focused machine learning framework in C++.</li>
-      <li>Studying roofline analysis and performance modeling for numerical kernels in <strong>Glacier.HPC</strong>.</li>
-      <li>Exploring optimization techniques for scientific computing on commodity hardware.</li>
-      <li>Contributing to Open Source C++ infrastructure.</li>
-    </ul>
+    <aside class="hero-panel" aria-label="Profile overview">
+      <div class="hero-panel-row">
+        <span class="hero-panel-label">Location</span>
+        <span class="hero-panel-value">Mysore, India</span>
+      </div>
+      <div class="hero-panel-row">
+        <span class="hero-panel-label">Education</span>
+        <span class="hero-panel-value">B.E. CSE (AI &amp; ML), 2023 – Present</span>
+      </div>
+      <div class="hero-panel-row">
+        <span class="hero-panel-label">Focus</span>
+        <span class="hero-panel-value">C++20, OpenMP, Roofline Analysis, Numerical Kernels</span>
+      </div>
+    </aside>
   </section>
 
   <section class="home-section">
-    <h2 class="section-title">Featured Projects</h2>
-    <div class="project-stream">
-      <div class="project-item">
-        <h3 class="project-name">Glacier.ML</h3>
-        <p class="project-desc">A machine learning framework focused on CPU performance, numerical methods, and modular design.</p>
-      </div>
-
-      <div class="project-item">
-        <h3 class="project-name">Glacier.HPC</h3>
-        <p class="project-desc">Experimental tools for performance analysis, benchmarking, and roofline evaluation of computational kernels.</p>
-      </div>
+    <div class="home-section-header">
+      <h2 class="section-title">Selected Projects</h2>
+      <a href="{{ '/projects/' | relative_url }}" class="section-more">All projects &amp; OSS</a>
     </div>
 
-    <br>
-    <div class="card-actions">
-        <a href="{{ '/projects/' | relative_url }}" class="btn" rel="noopener noreferrer">View all projects</a>
+    <div class="home-projects-grid">
+      <article class="home-project-card">
+        <div class="home-project-top">
+          <h3 class="project-name">Glacier.ML</h3>
+          <a href="https://github.com/skandanyal/Glacier.ML" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="project-desc">
+          A C++20 numerical algorithms and machine learning library engineered for multi-core CPU performance and modular kernel design.
+        </p>
+        <div class="card-tech">
+          <span class="tech-tag">C++20</span>
+          <span class="tech-tag">OpenMP</span>
+          <span class="tech-tag">OpenBLAS</span>
+          <span class="tech-tag">Eigen</span>
+        </div>
+      </article>
+
+      <article class="home-project-card">
+        <div class="home-project-top">
+          <h3 class="project-name">Glacier.HPC</h3>
+          <a href="https://github.com/skandanyal/Glacier.HPC" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="project-desc">
+          Profiling, benchmarking, and roofline characterization of supervised ML numerical kernels on consumer-grade hardware.
+        </p>
+        <div class="card-tech">
+          <span class="tech-tag">C</span>
+          <span class="tech-tag">OpenMP</span>
+          <span class="tech-tag">perf</span>
+        </div>
+      </article>
     </div>
-
-    <!-- <p class="section-link">
-      <a href="/projects/" class="minimal-arrow-link">View all projects</a>
-    </p> -->
-
-</section>
-
-  <!-- <section class="home-section">
-  <h2 class="section-title">Open Source</h2>
-
-  <p class="section-body">
-    Contributions to open-source projects are documented in the
-    <a href="/projects/#open-source" class="hero-link">Projects</a>
-    page, including repositories, pull requests, and implementation summaries.
-  </p>
-</section> -->
-
-  <section class="home-section">
-    <h2 class="section-title">Writing</h2>
-    <p class="section-body">
-      I write about systems programming, numerical computing, machine learning, optimization, and topics that lie between mathematics and software.
-    </p>
-
-    <br>
-    <div class="card-actions">
-        <a href="{{ '/from_math_to_machines/' | relative_url }}" class="btn" rel="noopener noreferrer">View Blogs</a>
-    </div>
-
   </section>
 
+  <section class="home-section">
+    <div class="home-section-header">
+      <h2 class="section-title">Latest Writing</h2>
+      <a href="{{ '/from_math_to_machines/' | relative_url }}" class="section-more">All posts</a>
+    </div>
+
+    <div class="home-post-list">
+      {% for post in site.posts limit:3 %}
+        <article class="home-post-item">
+          <time class="home-post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+          <div class="home-post-body">
+            <h3 class="home-post-title">
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </h3>
+            <p class="home-post-desc">{{ post.description }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
 </div>
