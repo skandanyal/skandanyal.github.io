@@ -329,6 +329,8 @@ footer {
   font-size: clamp(2.2rem, 4vw, 3rem);
   font-weight: 400;
   letter-spacing: 0.02em;
+  border-left: 3px solid var(--accent-color);
+  padding-left: 0.75rem;
   margin-top: 0;
   margin-bottom: 0.55rem;
   line-height: 1.12;
@@ -553,11 +555,18 @@ footer {
 .project-ext-link {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.75rem;
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--accent-color);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-color) 40%, transparent);
+  padding-bottom: 0.08rem;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .project-ext-link:hover {
   color: var(--accent-color);
+  border-color: var(--accent-color);
+  opacity: 0.85;
+  text-decoration: none;
 }
 
 .home-post-list {
