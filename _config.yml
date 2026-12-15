@@ -11,7 +11,7 @@ social:
     - https://linkedin.com/in/skandan-cy/
 baseurl: ""
 url: "https://skandanyal.github.io"
-these: null
+# these: null
 
 markdown: kramdown
 highlighter: rouge
@@ -22,13 +22,13 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-github-metadata
-exclude:
-  - metadata.json
-  - index.tsx
-  - App.tsx
-  - data.ts
-  - types.ts
-  - components/
+# exclude:
+#   - metadata.json
+#   - index.tsx
+#   - App.tsx
+#   - data.ts
+#   - types.ts
+#   - components/
 
 collections:
   notes:
