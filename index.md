@@ -8,10 +8,10 @@ title: Home
     <div class="hero-main">
       <h1 class="hero-name">Skandan C Yalagach</h1>
       <p class="hero-lead">
-        Systems and ML performance engineer building C++20 numerical software from first principles.
+        Systems, ML, and computer vision engineer building high-performance C++20 and deep learning software.
       </p>
       <p class="hero-desc">
-        I focus on CPU-first machine learning infrastructure, cache-aware kernels, and roofline-driven benchmarking—using hardware measurement rather than guesswork to guide design.
+        I work across CPU-first numerical kernels, GPU-accelerated inference pipelines (TensorRT, ONNX Runtime), and computer vision using PyTorch and OpenCV for video analytics.
       </p>
 
       <dl class="hero-meta" aria-label="Profile overview">
@@ -25,7 +25,7 @@ title: Home
         </div>
         <div class="hero-meta-item">
           <dt>Focus</dt>
-          <dd>C++20, OpenMP, Roofline Analysis</dd>
+          <dd>C++20 PyTorch,Computer Vision, Roofline Analysis</dd>
         </div>
       </dl>
 
@@ -44,6 +44,7 @@ title: Home
     <div class="hero-photo-wrap">
       <img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Skandan C Yalagach" class="hero-avatar" width="400" height="400">
     </div>
+
   </section>
 
   <section class="home-section">
@@ -84,6 +85,7 @@ title: Home
         </div>
       </article>
     </div>
+
   </section>
 
   <section class="home-section">
@@ -105,5 +107,6 @@ title: Home
         </article>
       {% endfor %}
     </div>
+
   </section>
 </div>
