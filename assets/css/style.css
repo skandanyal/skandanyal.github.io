@@ -314,30 +314,14 @@ footer {
 }
 
 .hero-name {
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: clamp(2.15rem, 4.1vw, 3.1rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  margin-bottom: 1.15rem;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(2.35rem, 4.4vw, 3.35rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
   color: var(--text-color);
-  background: linear-gradient(
-    110deg,
-    var(--text-color) 15%,
-    color-mix(in srgb, var(--accent-color) 70%, var(--text-color)) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-name::after {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 2px;
-  background-color: var(--accent-color);
-  margin-top: 0.75rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.6rem;
 }
 
 .hero-lead {
