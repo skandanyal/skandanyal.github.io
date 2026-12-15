@@ -3,14 +3,12 @@ layout: default
 ---
 <div class="container">
   <div class="layout-with-sidebar">
-    <!--
     <aside class="sidebar-container" id="toc-container">
       <nav class="toc">
         <span class="toc-title">Table of Contents</span>
         <ul id="toc-list"></ul>
       </nav>
     </aside>
-    -->
 
     <article class="prose-content">
       <a href="{{ '/from_math_to_machines/' | relative_url }}" class="back-link">&larr; Back to Blogs</a>
@@ -34,3 +32,78 @@ layout: default
     </article>
   </div>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const tocContainer = document.getElementById("toc-container");
+    const tocList = document.getElementById("toc-list");
+    const proseContent = document.querySelector(".prose");
+    if (!tocContainer || !tocList || !proseContent) return;
+
+    const headings = Array.from(proseContent.querySelectorAll("h2, h3"));
+    if (headings.length === 0) {
+      tocContainer.style.display = "none";
+      return;
+    }
+
+    function slugify(text) {
+      return text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/[^\w\-]+/g, "")
+        .replace(/\-\-+/g, "-")
+        .replace(/^-+/, "")
+        .replace(/-+$/, "");
+    }
+
+    let initialized = false;
+    let tocLinks = [];
+
+    function updateActiveSection() {
+      if (!mq.matches || tocLinks.length === 0) return;
+      const scrollPosition = window.scrollY + 120;
+      let activeHeading = headings[0];
+      for (let i = 0; i < headings.length; i++) {
+        if (headings[i].offsetTop <= scrollPosition) {
+          activeHeading = headings[i];
+        } else {
+          break;
+        }
+      }
+      tocLinks.forEach(function (link) {
+        link.classList.remove("active");
+        if (activeHeading && link.getAttribute("href") === "#" + activeHeading.id) {
+          link.classList.add("active");
+        }
+      });
+    }
+
+    function buildTocIfDesktop() {
+      if (!mq.matches || initialized) return;
+      initialized = true;
+      headings.forEach(function (heading) {
+        if (!heading.id) {
+          heading.id = slugify(heading.textContent);
+        }
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.setAttribute("href", "#" + heading.id);
+        a.textContent = heading.textContent;
+        if (heading.tagName.toLowerCase() === "h3") {
+          a.classList.add("toc-h3");
+        }
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+      tocLinks = Array.from(tocList.querySelectorAll("a"));
+      updateActiveSection();
+    }
+
+    buildTocIfDesktop();
+    mq.addEventListener("change", buildTocIfDesktop);
+    window.addEventListener("scroll", updateActiveSection);
+  });
+</script>

@@ -917,6 +917,10 @@ hr.subtle-hr {
   gap: 2rem;
 }
 
+.sidebar-container {
+  display: none;
+}
+
 @media (min-width: 1024px) {
   .layout-with-sidebar {
     display: grid;
@@ -927,6 +931,7 @@ hr.subtle-hr {
   }
 
   .sidebar-container {
+    display: block;
     grid-column: 2;
     grid-row: 1;
     position: sticky;
