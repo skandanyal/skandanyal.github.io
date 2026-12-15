@@ -5,39 +5,45 @@ title: Home
 
 <div class="container">
   <section class="hero">
-    <h1 class="hero-name">Skandan C Yalagach</h1>
-    <p class="hero-lead">
-      Systems and ML performance engineer building C++20 numerical software from first principles.
-    </p>
-    <p class="hero-desc">
-      I focus on CPU-first machine learning infrastructure, cache-aware kernels, and roofline-driven benchmarking—using hardware measurement rather than guesswork to guide design.
-    </p>
+    <div class="hero-main">
+      <h1 class="hero-name">Skandan C Yalagach</h1>
+      <p class="hero-lead">
+        Systems and ML performance engineer building C++20 numerical software from first principles.
+      </p>
+      <p class="hero-desc">
+        I focus on CPU-first machine learning infrastructure, cache-aware kernels, and roofline-driven benchmarking—using hardware measurement rather than guesswork to guide design.
+      </p>
 
-    <dl class="hero-meta" aria-label="Profile overview">
-      <div class="hero-meta-item">
-        <dt>Location</dt>
-        <dd>Mysore, India</dd>
-      </div>
-      <div class="hero-meta-item">
-        <dt>Education</dt>
-        <dd>B.E. CSE (AI &amp; ML), 2023 – Present</dd>
-      </div>
-      <div class="hero-meta-item">
-        <dt>Focus</dt>
-        <dd>C++20, OpenMP, Roofline Analysis</dd>
-      </div>
-    </dl>
+      <dl class="hero-meta" aria-label="Profile overview">
+        <div class="hero-meta-item">
+          <dt>Location</dt>
+          <dd>Mysore, India</dd>
+        </div>
+        <div class="hero-meta-item">
+          <dt>Education</dt>
+          <dd>B.E. CSE (AI &amp; ML), 2023 – Present</dd>
+        </div>
+        <div class="hero-meta-item">
+          <dt>Focus</dt>
+          <dd>C++20, OpenMP, Roofline Analysis</dd>
+        </div>
+      </dl>
 
-    <div class="hero-actions">
-      <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary">Explore Projects</a>
-      <a href="{{ '/from_math_to_machines/' | relative_url }}" class="btn">Read Writing</a>
+      <div class="hero-actions">
+        <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary">Explore Projects</a>
+        <a href="{{ '/from_math_to_machines/' | relative_url }}" class="btn">Read Writing</a>
+      </div>
+
+      <nav class="hero-links" aria-label="External profiles">
+        <a href="https://github.com/skandanyal" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/skandan-cy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:skandanyalagach@gmail.com">Email</a>
+      </nav>
     </div>
 
-    <nav class="hero-links" aria-label="External profiles">
-      <a href="https://github.com/skandanyal" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://linkedin.com/in/skandan-cy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:skandanyalagach@gmail.com">Email</a>
-    </nav>
+    <div class="hero-photo-wrap">
+      <img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Skandan C Yalagach" class="hero-avatar" width="400" height="400">
+    </div>
   </section>
 
   <section class="home-section">
