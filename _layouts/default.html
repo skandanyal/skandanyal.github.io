@@ -82,6 +82,37 @@
           updateLabel(null);
         }
       });
+
+      const menuToggle = document.getElementById("menu-toggle");
+      const navbarMenu = document.getElementById("navbar-menu");
+      if (menuToggle && navbarMenu) {
+        function closeMenu() {
+          navbarMenu.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        }
+
+        menuToggle.addEventListener("click", function (event) {
+          event.stopPropagation();
+          const isOpen = navbarMenu.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navbarMenu.querySelectorAll("a, button").forEach(function (el) {
+          el.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("click", function (event) {
+          if (!navbarMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+            closeMenu();
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 900) {
+            closeMenu();
+          }
+        });
+      }
     });
   </script>
 
