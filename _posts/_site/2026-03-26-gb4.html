@@ -1,0 +1,175 @@
+<h2 id="understanding-the-machine">Understanding the Machine</h2>
+
+<p>A modern Central Processing Unit (CPU) consists of multiple independent execution units called <strong>cores</strong>. Each core is an independent hardware unit containing its own execution pipeline, registers, and control logic. A multicore CPU with $N$ physical cores can run up to $N$ independent execution streams in parallel.</p>
+
+<p>Unlike physical cores, a <strong>thread</strong> is a software-defined execution context comprising a program counter, register states, and a call stack. Operating systems schedule threads onto physical cores. A core executes instructions from a single thread context at any given moment, unless it supports <strong>Simultaneous Multithreading (SMT)</strong>.</p>
+
+<p>SMT allows a single physical core to interleave instructions from multiple thread contexts, optimizing pipeline utilization without doubling raw execution hardware.</p>
+
+<h2 id="parallel-execution">Parallel Execution</h2>
+
+<p>Parallelism arises from simultaneously executing workload(s) on multiple cores.</p>
+
+<p>For $C$ physical cores and $T$ threads:</p>
+
+<ul>
+  <li>If $T \le C$, threads can execute concurrently in parallel.</li>
+  <li>If $T &gt; C$, the operating system must time-slice execution.</li>
+</ul>
+
+<p>In C++, multi-threading can be introduced via OpenMP directives or standard <code class="language-plaintext highlighter-rouge">std::jthread</code>/<code class="language-plaintext highlighter-rouge">std::thread</code>. While standard library threads provide low-level control, OpenMP simplifies thread pooling and work sharing with minimal developer overhead.</p>
+
+<p>SMT allows multiple threads to share a single core, but this is a latency-hiding mechanism rather than a source of linear speedup.</p>
+
+<h2 id="memory-hierarchy">Memory Hierarchy</h2>
+
+<p>The processor does not operate directly on data from main memory in most cases. Instead, it
+relies on a hierarchy:</p>
+
+<ul>
+  <li><strong>Registers</strong> (inside the core, fastest)</li>
+  <li><strong>L1 / L2 / L3 caches</strong> (on-chip, small but fast)</li>
+  <li><strong>Main memory (RAM)</strong></li>
+  <li><strong>Secondary storage (SSD/HDD)</strong></li>
+</ul>
+
+<p>Data movement becomes progressively slower and more expensive as we go down this hierarchy.</p>
+
+<p>For performance analysis, the critical boundary is between:</p>
+
+<ul>
+  <li>on-chip computation</li>
+  <li>off-chip memory (RAM)</li>
+</ul>
+
+<h2 id="compute-vs-data-movement">Compute vs Data Movement</h2>
+
+<p>Any program performs two fundamental actions:</p>
+
+<ol>
+  <li><strong>Compute</strong> - arithmetic operations executed by the core</li>
+  <li><strong>Data movement</strong> - transferring data between memory and the core</li>
+</ol>
+
+<p>Performance is limited by whichever of these becomes the bottleneck.</p>
+
+<p>To quantify this, we define:</p>
+
+<ul>
+  <li><strong>Peak compute throughput</strong>: maximum operations per second a CPU can perform</li>
+  <li><strong>Memory bandwidth</strong>: maximum rate at which data can be transferred from memory</li>
+</ul>
+
+<h2 id="arithmetic-intensity">Arithmetic Intensity</h2>
+
+<p>Arithmetic intensity (AI) is the ratio of floating-point operations (FLOPs) to memory transfers (bytes) for a given kernel. It quantifies how many times each fetched byte is reused in computation; a higher AI implies more compute work per memory access.</p>
+
+<p>This ratio categorizes kernels into two regimes:</p>
+
+<ul>
+  <li>Low intensity → memory-bound</li>
+  <li>High intensity → compute-bound</li>
+</ul>
+
+<blockquote>
+  <p>For example, the STREAM Triad benchmark (<code class="language-plaintext highlighter-rouge">A[i] = B[i] + scalar * C[i]</code>) measures sustainable memory bandwidth. Each iteration performs 2 FLOPs (one multiply, one add) but transfers 3 vectors’ worth of data (two reads, one write), totaling 24 bytes in double-precision. This yields an arithmetic intensity of approximately 0.083 FLOPs/byte, classifying it as a heavily memory-bound kernel.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="toward-the-roofline-model">Toward the Roofline Model</h2>
+
+<p>The roofline model was first introduced by a group of scientists at the University of California, Berkeley
+in 2008, in a paper titled:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Roofline: An Insightful Visual Performance Model for Floating-Point Programs
+and Multicore Architectures
+
+By Samuel Williams, Andrew Waterman and David Patterson
+</code></pre></div></div>
+
+<p>The Roofline model combines peak compute throughput, memory bandwidth, and operational intensity to determine the maximum achievable performance of a program on a given machine. It answers two key questions:</p>
+
+<ul>
+  <li>Is the program limited by compute or memory?</li>
+  <li>How far is the implementation from hardware limits?</li>
+</ul>
+
+<h2 id="building-a-roofline-model">Building a Roofline Model</h2>
+
+<p>Constructing a Roofline model requires precise parameters. The accuracy of the model depends on the rigor of these measurements.</p>
+
+<ul>
+  <li><strong>Peak Sustained Memory Bandwidth:</strong> Measured using benchmarking suites like STREAM (specifically the Triad kernel). Refer to <a href="https://github.com/skandanyal/Glacier.HPC/STREAM">this implementation</a> for detail.</li>
+</ul>
+
+\[\text{Bandwidth} = \frac{\text{Bytes transferred}}{\text{Execution time}} \text{ Bytes/sec}\]
+
+<ul>
+  <li><strong>Peak Compute Throughput:</strong></li>
+</ul>
+
+\[\text{Peak compute (FLOPs/sec)} = \text{Cores} \times \text{Frequency} \times \text{FLOPs per cycle per core}\]
+
+<ul>
+  <li><strong>Arithmetic Intensity:</strong></li>
+</ul>
+
+\[\text{Arithmetic Intensity (FLOPs/Byte)} = \frac{\text{FLOPs}}{\text{Bytes transferred}}\]
+
+<ul>
+  <li><strong>Arithmetic Intensity Ridge Point:</strong></li>
+</ul>
+
+\[\text{Ridge Point (FLOPs/Byte)} = \frac{\text{Peak compute throughput}}{\text{Memory bandwidth}}\]
+
+<ul>
+  <li><strong>The Roofline Bound:</strong></li>
+</ul>
+
+\[\text{Attainable Performance (FLOPs/sec)} = \min\left(\text{Peak Compute Throughput},\; \text{Memory Bandwidth} \times \text{Arithmetic Intensity}\right)\]
+
+<h2 id="visualizing-a-roofline-model">Visualizing a Roofline Model</h2>
+
+<p>Here is how a roofline model looks like:</p>
+
+<p><img src="/assets/blog4/roofline_plot.png" alt="Roofline model" /></p>
+
+<ul>
+  <li><strong>X-axis:</strong> Arithmetic Intensity (log scale).</li>
+  <li><strong>Y-axis:</strong> Performance in FLOPs/sec (log scale).</li>
+</ul>
+
+<p>Workloads fall into one of two operational regimes:</p>
+
+<ul>
+  <li><strong>Memory-Bound (blue):</strong> Performance is limited by and scales with memory bandwidth.</li>
+  <li><strong>Compute-Bound (orange):</strong> Performance is capped by the peak compute capacity of the execution units.</li>
+</ul>
+
+<p>The upper boundary (plotted in green) represents the peak achievable performance as a function of Arithmetic Intensity (AI). The diagonal line represents the memory-bandwidth limit, and the horizontal ceiling represents the compute limit.</p>
+
+<h2 id="using-the-roofline-model">Using the Roofline Model</h2>
+
+<p>The Roofline model serves as a diagnostic tool, mapping workloads on a coordinate system to represent their execution behavior. The optimization goal is to increase arithmetic intensity, moving the workload to the right to saturate execution units and extract performance from the hardware.</p>
+
+<ul>
+  <li><strong>For memory-bound workloads:</strong> Increasing AI moves performance diagonally up the slope until it hits the compute ceiling.</li>
+  <li><strong>For compute-bound workloads:</strong> Performance is improved by optimizing execution efficiency (e.g., using SIMD vector instructions or reducing instruction overhead).</li>
+</ul>
+
+<h2 id="glacierhpc">Glacier.HPC</h2>
+
+<p>Glacier.HPC focuses on profiling, benchmarking, and optimizing numerical kernels on consumer-grade hardware. Derived from the <a href="https://www.github.com/skandanyal/Glacier.ML">Glacier.ML</a> codebase, this project focuses on:</p>
+
+<ul>
+  <li>Measuring arithmetic intensity and raw performance.</li>
+  <li>Constructing empirical Roofline models.</li>
+  <li>Evaluating compiler and loop optimization strategies.</li>
+</ul>
+
+<p>These insights are then used to optimize Glacier.ML.</p>
+
+<p>To reference this post with full LaTeX equation formatting, you can view the raw markdown source at <a href="https://github.com/skandanyal/skandanyal.github.io/blob/main/_posts/2026-03-26-gb4.md">GitHub</a>.</p>
+
+<p>This post is based on experimental results from Glacier.HPC. A detailed analysis using the SAXPY kernel will be covered in the next post.</p>

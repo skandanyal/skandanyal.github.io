@@ -1,0 +1,268 @@
+<p>This post documents every formatting construct the site supports. Use it as a reference when writing new posts.</p>
+
+<hr />
+
+<h2 id="admonitions">Admonitions</h2>
+
+<p>Admonitions are written as raw HTML <code class="language-plaintext highlighter-rouge">&lt;div&gt;</code> blocks with the class <code class="language-plaintext highlighter-rouge">admonition</code> followed by a type class. The label is injected automatically by CSS.</p>
+
+<div class="admonition note">
+This is a <strong>note</strong>. Use it for background context, definitions, or supplementary information that the reader should be aware of but that isn't critical to the main argument.
+</div>
+
+<div class="admonition tip">
+This is a <strong>tip</strong>. Use it for best practices, useful shortcuts, or actionable advice that improves efficiency or correctness.
+</div>
+
+<div class="admonition warning">
+This is a <strong>warning</strong>. Use it for subtle pitfalls, non-obvious gotchas, or behavior that can silently produce wrong results.
+</div>
+
+<div class="admonition danger">
+This is a <strong>danger</strong> callout. Reserve it for things that will break the build, corrupt data, cause undefined behavior, or have irreversible consequences.
+</div>
+
+<p>The HTML syntax is:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"admonition tip"</span><span class="nt">&gt;</span>Your message here.<span class="nt">&lt;/div&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="latex">LaTeX</h2>
+
+<p>LaTeX is rendered client-side using <strong>KaTeX</strong>. Both inline and display (block) math are supported.</p>
+
+<h3 id="inline-math">Inline Math</h3>
+
+<p>Use single <code class="language-plaintext highlighter-rouge">$...$</code> delimiters for inline expressions. The kinetic energy is $E_k = \frac{1}{2}mv^2$ and the rest energy is $E_0 = mc^2$.</p>
+
+<p>The gradient of a scalar field $f : \mathbb{R}^n \to \mathbb{R}$ is the vector $\nabla f = \left(\frac{\partial f}{\partial x_1}, \ldots, \frac{\partial f}{\partial x_n}\right)$.</p>
+
+<h3 id="display-math">Display Math</h3>
+
+<p>Use <code class="language-plaintext highlighter-rouge">$$...$$</code> for block equations:</p>
+
+\[\mathbf{W}_{t+1} = \mathbf{W}_t - \eta \nabla_{\mathbf{W}} \mathcal{L}(\mathbf{W}_t)\]
+
+<p>The Roofline bound on attainable performance:</p>
+
+\[P_{\text{attainable}} = \min\left(\pi,\; \beta \times I\right)\]
+
+<p>Where $\pi$ is peak compute throughput (FLOPs/sec), $\beta$ is memory bandwidth (GB/s), and $I$ is arithmetic intensity (FLOPs/byte).</p>
+
+<p>A more complex identity — the matrix determinant lemma:</p>
+
+\[\det\!\left(A + UV^T\right) = \det\!\left(I + V^T A^{-1} U\right)\det(A)\]
+
+<p>The softmax function over a vector $\mathbf{z} \in \mathbb{R}^K$:</p>
+
+\[\sigma(\mathbf{z})_j = \frac{e^{z_j}}{\displaystyle\sum_{k=1}^{K} e^{z_k}}, \quad j = 1, \ldots, K\]
+
+<hr />
+
+<h2 id="code-blocks">Code Blocks</h2>
+
+<p>Code blocks use <strong>Rouge</strong> syntax highlighting. Hover over a block to reveal the copy button.</p>
+
+<h3 id="c">C++</h3>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">#include</span> <span class="cpf">&lt;immintrin.h&gt;</span><span class="cp">
+#include</span> <span class="cpf">&lt;cstddef&gt;</span><span class="cp">
+</span>
+<span class="c1">// AVX-512 dot product over two float arrays of length n (n must be multiple of 16)</span>
+<span class="kt">float</span> <span class="nf">dot_avx512</span><span class="p">(</span><span class="k">const</span> <span class="kt">float</span><span class="o">*</span> <span class="n">__restrict__</span> <span class="n">a</span><span class="p">,</span> <span class="k">const</span> <span class="kt">float</span><span class="o">*</span> <span class="n">__restrict__</span> <span class="n">b</span><span class="p">,</span> <span class="n">std</span><span class="o">::</span><span class="kt">size_t</span> <span class="n">n</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">__m512</span> <span class="n">acc</span> <span class="o">=</span> <span class="n">_mm512_setzero_ps</span><span class="p">();</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">16</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">__m512</span> <span class="n">va</span> <span class="o">=</span> <span class="n">_mm512_loadu_ps</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">i</span><span class="p">);</span>
+        <span class="n">__m512</span> <span class="n">vb</span> <span class="o">=</span> <span class="n">_mm512_loadu_ps</span><span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">i</span><span class="p">);</span>
+        <span class="n">acc</span> <span class="o">=</span> <span class="n">_mm512_fmadd_ps</span><span class="p">(</span><span class="n">va</span><span class="p">,</span> <span class="n">vb</span><span class="p">,</span> <span class="n">acc</span><span class="p">);</span>  <span class="c1">// fused multiply-add</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nf">_mm512_reduce_add_ps</span><span class="p">(</span><span class="n">acc</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="python">Python</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+<span class="k">def</span> <span class="nf">roofline_bound</span><span class="p">(</span><span class="n">peak_flops</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">bandwidth</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">arith_intensity</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="sh">"""</span><span class="s">Return attainable performance (FLOPs/sec) given hardware parameters.</span><span class="sh">"""</span>
+    <span class="k">return</span> <span class="nf">min</span><span class="p">(</span><span class="n">peak_flops</span><span class="p">,</span> <span class="n">bandwidth</span> <span class="o">*</span> <span class="n">arith_intensity</span><span class="p">)</span>
+
+<span class="c1"># Example: AMD Ryzen 5 6600H
+</span><span class="n">pi</span>   <span class="o">=</span> <span class="mf">614.4e9</span>  <span class="c1"># peak SP FLOPs/sec (AVX2 + FMA)
+</span><span class="n">beta</span> <span class="o">=</span> <span class="mf">51.2e9</span>   <span class="c1"># measured DRAM bandwidth (GB/s)
+</span>
+<span class="k">for</span> <span class="n">ai</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">]:</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">AI = </span><span class="si">{</span><span class="n">ai</span><span class="si">:</span><span class="mf">5.2</span><span class="n">f</span><span class="si">}</span><span class="s"> FLOPs/B  →  </span><span class="si">{</span><span class="nf">roofline_bound</span><span class="p">(</span><span class="n">pi</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">ai</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e9</span><span class="si">:</span><span class="p">.</span><span class="mi">1</span><span class="n">f</span><span class="si">}</span><span class="s"> GFLOPS</span><span class="sh">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="bash--shell">Bash / Shell</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Profile cache misses on a kernel using perf</span>
+perf <span class="nb">stat</span> <span class="nt">-e</span> cache-misses,cache-references,instructions,cycles <span class="se">\</span>
+    ./build/glacier_bench <span class="nt">--kernel</span> saxpy <span class="nt">--size</span> 1048576 <span class="nt">--iter</span> 100
+</code></pre></div></div>
+
+<h3 id="c-1">C</h3>
+
+<div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cm">/* Naive SAXPY: y[i] = a * x[i] + y[i] */</span>
+<span class="kt">void</span> <span class="nf">saxpy</span><span class="p">(</span><span class="kt">float</span> <span class="n">a</span><span class="p">,</span> <span class="k">const</span> <span class="kt">float</span> <span class="o">*</span><span class="n">x</span><span class="p">,</span> <span class="kt">float</span> <span class="o">*</span><span class="n">y</span><span class="p">,</span> <span class="kt">int</span> <span class="n">n</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">;</span> <span class="o">++</span><span class="n">i</span><span class="p">)</span>
+        <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="tables">Tables</h2>
+
+<p>Tables are written in standard Markdown pipe syntax. Left-align columns with <code class="language-plaintext highlighter-rouge">:---</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Optimization Level</th>
+      <th style="text-align: left">Applied</th>
+      <th style="text-align: left">speedup vs Naive</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">O0</td>
+      <td style="text-align: left">Baseline</td>
+      <td style="text-align: left">1.0×</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">O3</td>
+      <td style="text-align: left">Compiler auto-vectorization</td>
+      <td style="text-align: left">2.4×</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">O3 + OpenMP</td>
+      <td style="text-align: left">Multi-threading (12 threads)</td>
+      <td style="text-align: left">8.8×</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">O3 + OpenMP + AVX-512</td>
+      <td style="text-align: left">Hand-written SIMD lanes</td>
+      <td style="text-align: left">18.2×</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">O3 + OpenMP + AVX-512 + Blocking</td>
+      <td style="text-align: left">Full cache hierarchy optimization</td>
+      <td style="text-align: left">31.5×</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="blockquotes">Blockquotes</h2>
+
+<blockquote>
+  <p>For example, the STREAM Triad benchmark computes <code class="language-plaintext highlighter-rouge">A[i] = B[i] + scalar * C[i]</code> — it performs 2 FLOPs per iteration but transfers 24 bytes in double precision, yielding an arithmetic intensity of approximately 0.083 FLOPs/byte. This firmly classifies it as memory-bound.</p>
+</blockquote>
+
+<p>Multi-paragraph blockquotes work too:</p>
+
+<blockquote>
+  <p>The goal of performance modeling is not to predict the future.</p>
+
+  <p>It is to build a falsifiable hypothesis about <em>why</em> a program runs at the speed it does — and then use that hypothesis to guide optimization.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="text-formatting">Text Formatting</h2>
+
+<p>Standard inline formatting:</p>
+
+<ul>
+  <li><strong>Bold</strong> with <code class="language-plaintext highlighter-rouge">**text**</code></li>
+  <li><em>Italic</em> with <code class="language-plaintext highlighter-rouge">*text*</code></li>
+  <li><strong><em>Bold italic</em></strong> with <code class="language-plaintext highlighter-rouge">**_text_**</code></li>
+  <li><code class="language-plaintext highlighter-rouge">inline code</code> with backticks</li>
+  <li><del>Strikethrough</del> with <code class="language-plaintext highlighter-rouge">~~text~~</code></li>
+</ul>
+
+<p>Mixing inline code and math in prose: the function <code class="language-plaintext highlighter-rouge">backward()</code> computes $\nabla_{\mathbf{W}} \mathcal{L}$ by traversing the computational graph in reverse topological order.</p>
+
+<hr />
+
+<h2 id="lists">Lists</h2>
+
+<h3 id="unordered">Unordered</h3>
+
+<ul>
+  <li>Cache hierarchy: registers → L1 → L2 → L3 → DRAM</li>
+  <li>Each level is ~10× slower and ~10–100× larger than the one above</li>
+  <li>Compulsory misses are unavoidable; capacity and conflict misses are not</li>
+</ul>
+
+<p>Nested:</p>
+
+<ul>
+  <li>Optimization strategies
+    <ul>
+      <li>Loop transformations
+        <ul>
+          <li>Tiling / blocking</li>
+          <li>Loop interchange</li>
+          <li>Loop unrolling</li>
+        </ul>
+      </li>
+      <li>Vectorization
+        <ul>
+          <li>Auto-vectorization (compiler)</li>
+          <li>Explicit SIMD intrinsics</li>
+        </ul>
+      </li>
+      <li>Parallelism
+        <ul>
+          <li>OpenMP thread pools</li>
+          <li>SIMD-level parallelism</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="ordered">Ordered</h3>
+
+<ol>
+  <li>Measure baseline performance with <code class="language-plaintext highlighter-rouge">perf stat</code></li>
+  <li>Identify the bottleneck (compute-bound or memory-bound) using the Roofline model</li>
+  <li>Apply the appropriate optimization strategy</li>
+  <li>Re-measure and verify the improvement is real</li>
+  <li>Repeat until the implementation is within 10% of the hardware ceiling</li>
+</ol>
+
+<hr />
+
+<h2 id="footnotes">Footnotes</h2>
+
+<p>Footnotes are written inline in kramdown using <code class="language-plaintext highlighter-rouge">[^label]</code> and defined at the bottom.<sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup></p>
+
+<p>The arithmetic intensity ridge point<sup id="fnref:2"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup> is the single most important number when optimizing a kernel on a specific machine.</p>
+
+<hr />
+
+<h2 id="horizontal-rules">Horizontal Rules</h2>
+
+<p>Use <code class="language-plaintext highlighter-rouge">---</code> on its own line to produce a horizontal divider. Useful for separating major sections within a post.</p>
+
+<hr />
+
+<p>That covers everything the site renderer supports.</p>
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1">
+      <p>Footnote definitions can go anywhere in the document but are rendered at the bottom by the browser. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:2">
+      <p>The ridge point is defined as $I_{\text{ridge}} = \pi / \beta$ — the arithmetic intensity at which the roofline transitions from memory-bound to compute-bound. <a href="#fnref:2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
