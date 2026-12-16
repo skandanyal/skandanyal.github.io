@@ -26,7 +26,7 @@ description: Systems, ML, and computer vision engineer building high-performance
         </div>
         <div class="hero-meta-item">
           <dt>Focus</dt>
-          <dd>C++20, PyTorch, Computer Vision, Roofline Analysis</dd>
+          <dd>C++20 <span class="hero-meta-sep" aria-hidden="true">&middot;</span> Systems Programming <span class="hero-meta-sep" aria-hidden="true">&middot;</span> PyTorch <span class="hero-meta-sep" aria-hidden="true">&middot;</span> Computer Vision</dd>
         </div>
       </dl>
 

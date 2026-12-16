@@ -446,8 +446,8 @@ footer {
 
 .hero-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem 2.5rem;
+  flex-direction: column;
+  gap: 0.55rem;
   margin: 0 0 1.75rem;
   padding: 1rem 0;
   border-top: 1px solid var(--border-light);
@@ -455,22 +455,31 @@ footer {
 }
 
 .hero-meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
 }
 
 .hero-meta-item dt {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--accent-color);
 }
 
 .hero-meta-item dd {
   margin: 0;
   font-size: 0.92rem;
+  line-height: 1.5;
   color: var(--text-color);
+}
+
+.hero-meta-sep {
+  color: var(--text-muted);
+  margin: 0 0.35rem;
 }
 
 /* Home Sections */
