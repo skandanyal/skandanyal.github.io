@@ -82,6 +82,30 @@ title: Home
           <span class="tech-tag">C</span>
           <span class="tech-tag">OpenMP</span>
           <span class="tech-tag">perf</span>
+          <span class="tech-tag">Roofline modelling</span>
+        </div>
+      </article>
+
+      <article class="home-project-card">
+        <div class="home-project-top">
+          <h3 class="project-name">
+            <a href="{{ '/projects/EdgeStream/' | relative_url }}">EdgeStream</a>
+          </h3>
+          <div class="home-project-links">
+            <a href="{{ '/projects/EdgeStream/' | relative_url }}" class="project-ext-link">Explore</a>
+            <a href="https://github.com/skandanyal/EdgeStream" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Asynchronous C++20 edge video analytics engine with a bounded drop-oldest ring buffer, 3-tier TensorRT/CUDA/CPU fallback inference, and SQLite3 telemetry.
+        </p>
+        <div class="card-tech">
+          <span class="tech-tag">C++20</span>
+          <span class="tech-tag">YOLO</span>
+          <span class="tech-tag">OpenCV</span>
+          <span class="tech-tag">ONNXRuntime</span>
+          <span class="tech-tag">TensorRT</span>
+          <span class="tech-tag">SQLite3</span>
         </div>
       </article>
     </div>

@@ -6,14 +6,25 @@ layout: default
   <p class="page-subtitle">Educational projects focused on performance critical ML infrastructure.</p>
 
   <div class="home-projects-grid">
-    {% assign project_pages = site.pages | where: "layout", "project" | sort: "date" | reverse %}
+    {% assign project_pages = site.pages | where: "layout", "project" | sort: "order" %}
     {% for proj in project_pages %}
       <article class="home-project-card">
         <div class="home-project-top">
-          <h3 class="project-name">{{ proj.title }}</h3>
-          {% if proj.github_url %}
-            <a href="{{ proj.github_url }}" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-          {% endif %}
+          <h3 class="project-name">
+            {% if proj.writeup %}
+              <a href="{{ proj.url | relative_url }}">{{ proj.title }}</a>
+            {% else %}
+              {{ proj.title }}
+            {% endif %}
+          </h3>
+          <div class="home-project-links">
+            {% if proj.writeup %}
+              <a href="{{ proj.url | relative_url }}" class="project-ext-link">Explore</a>
+            {% endif %}
+            {% if proj.github_url %}
+              <a href="{{ proj.github_url }}" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            {% endif %}
+          </div>
         </div>
         <p class="project-desc">{{ proj.description }}</p>
         <div class="card-tech">

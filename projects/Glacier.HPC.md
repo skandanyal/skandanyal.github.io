@@ -3,9 +3,10 @@ layout: project
 title: Glacier.HPC
 permalink: /projects/Glacier.HPC/
 description: Profiling, benchmarking and analysis of numerical kernels derived from common supervised machine learning algorithms on consumer grade computing hardware.
-tech: [C, OpenMP, perf]
+tech: [C, OpenMP, perf, Roofline modelling]
 github_url: https://github.com/skandanyal/Glacier.HPC
 date: 2026-06-20
+order: 2
 ---
 
 Coming soon...
