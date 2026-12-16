@@ -25,7 +25,7 @@ title: Home
         </div>
         <div class="hero-meta-item">
           <dt>Focus</dt>
-          <dd>C++20 PyTorch,Computer Vision, Roofline Analysis</dd>
+          <dd>C++20, PyTorch, Computer Vision, Roofline Analysis</dd>
         </div>
       </dl>
 
@@ -37,7 +37,7 @@ title: Home
       <nav class="hero-links" aria-label="External profiles">
         <a href="https://github.com/skandanyal" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://linkedin.com/in/skandan-cy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:skandanyalagach@gmail.com">Email</a>
+        <a href="mailto:skandan.cyal@gmail.com">Email</a>
       </nav>
     </div>
 
