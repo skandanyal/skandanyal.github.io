@@ -284,37 +284,47 @@ main {
   padding: 4rem 1.5rem 3rem 1.5rem;
 }
 
-/* Footer styling */
-footer {
-  border-top: 1px solid var(--border-color);
-  padding: 1rem 1.5rem;
-  background-color: var(--bg-color);
-  position: sticky;
-  bottom: 0;
-  z-index: 900;
-}
-
-.footer-content {
+.back-to-top-wrap {
   max-width: 1000px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 1.25rem 1.5rem 2.5rem;
+  border-top: 1px solid var(--border-light);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.back-to-top-wrap.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top-nav {
+  margin-bottom: 0;
+}
+
+.back-to-top-btn {
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  color: var(--text-muted);
-  box-sizing: border-box;
+  letter-spacing: 0.05em;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.footer-brand {
-  color: var(--text-color);
-}
-
-.footer-meta {
-  color: var(--text-muted);
+.back-to-top-btn:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
 }
 
 /* Generic Centered Page Layout (Single Column) */
@@ -1235,9 +1245,5 @@ hr.subtle-hr {
 
   .navbar-menu.open {
     display: flex;
-  }
-
-  footer {
-    display: none;
   }
 }
