@@ -17,23 +17,7 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 ```text
 .
 ├── .github/
-│   ├── dependabot.yml
-│   ├── steps/
-│   │   ├── -step.txt
-│   │   ├── 0-welcome.md
-│   │   ├── 1-enable-github-pages.md
-│   │   ├── 2-configure-your-site.md
-│   │   ├── 3-customize-your-homepage.md
-│   │   ├── 4-create-a-blog-post.md
-│   │   ├── 5-merge-your-pull-request.md
-│   │   └── X-finish.md
-│   └── workflows/
-│       ├── 0-welcome.yml
-│       ├── 1-enable-github-pages.yml
-│       ├── 2-configure-your-site.yml
-│       ├── 3-customize-your-homepage.yml
-│       ├── 4-create-a-blog-post.yml
-│       └── 5-merge-your-pull-request.yml
+│   └── dependabot.yml
 ├── _includes/
 │   ├── footer.html
 │   └── header.html
@@ -51,7 +35,6 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 │   ├── 2026-01-03-gb2.md
 │   ├── 2026-01-10-gb3.md
 │   ├── 2026-03-26-gb4.md
-│   ├── 2026-12-14-site-writing-reference.md
 │   └── site-writing-reference.md
 ├── assets/
 │   ├── blog1/
@@ -64,8 +47,9 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 │   │   └── roofline_plot.png
 │   ├── css/
 │   │   └── style.css
-│   └── js/
-│       └── main.js
+│   └── images/
+│       ├── catto.jpeg
+│       └── profile.jpg
 ├── blogs/
 │   └── index.md
 ├── projects/
@@ -79,10 +63,12 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 ├── favicon.svg
 ├── Gemfile
 ├── Gemfile.lock
-└── index.md
+├── index.md
+├── README.md
+└── TODO.md
 ```
 
-*(Generated/ignored directories such as `_site/`, `.jekyll-cache/`, `assets/_site/`, and `.git/` are omitted.)*
+*(Generated/ignored directories such as `_site/`, `.jekyll-cache/`, and `.git/` are omitted.)*
 
 ## Conventions & Notes
 
@@ -109,7 +95,7 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 - **LaTeX (KaTeX):** Rendered client-side via KaTeX `auto-render` in `_layouts/default.html`:
   - Inline math: `$...$` (or `\(...\)`).
   - Display math: `$$...$$` (or `\[...\]`) on separate lines.
-- **Code Blocks:** Use fenced code blocks with explicit Rouge language tags (`cpp`, `c`, `python`, `bash`, `html`, etc.). Hover copy buttons are wired automatically.
+- **Code Blocks:** Use fenced code blocks with explicit Rouge language tags (`cpp`, `c`, `python`, `bash`, `html`, etc.).
 - **Tables:** Use standard Markdown pipe tables with explicit column alignment (e.g., `:---`).
 - **Footnotes:** Use `kramdown` footnote syntax (`[^label]` inline and `[^label]: ...` definitions).
 - **Standard Markdown:** Use `---` for horizontal dividers, `>` for single/multi-paragraph blockquotes, and standard `kramdown` inline formatting (`**bold**`, `*italic*` / `_italic_`, `**_bold italic_**`, `` `code` ``, `~~strikethrough~~`).

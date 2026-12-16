@@ -24,6 +24,9 @@ plugins:
 
 exclude:
   - TODO.md
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
 
 collections:
   notes:

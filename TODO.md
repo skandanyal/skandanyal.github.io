@@ -32,3 +32,32 @@ Notes from auditing `/from_math_to_machines/` and `/projects/` to tackle later.
   - Wrap the OSS table in `.table-wrap { overflow-x: auto; }` or switch to a compact list layout like `.home-post-list`.
 - **Polish `_layouts/project.html`:**
   - Render `page.github_url` on project detail pages, use `.tech-tag` instead of `.blog-tag`, and hide `#toc-container` when empty.
+
+## SEO & Discoverability
+
+- **Google Search Console & Sitemap:**
+  - Add `jekyll-sitemap` to `Gemfile` and `_config.yml` `plugins:` to auto-generate `/sitemap.xml`.
+  - Add `robots.txt` in repo root with `Sitemap: https://skandanyal.github.io/sitemap.xml`.
+  - Register `https://skandanyal.github.io` in Google Search Console (add `webmaster_verifications.google` in `_config.yml` or verification HTML file) and submit `/sitemap.xml`.
+- **Social Previews & Config:**
+  - Add a `defaults:` `image:` fallback in `_config.yml` for `og:image` / `twitter:image` previews.
+  - Remove unused `notes` collection from `_config.yml` if not needed.
+
+## Design, Accessibility & Performance
+
+- **Interactive & Layout Gaps:**
+  - Implement code-block copy buttons (or remove unused copy-button CSS comments in `assets/css/style.css`).
+  - Wire TOC script for `_layouts/project.html` or remove/hide the empty `#toc-container` sidebar.
+  - Review mobile footer (`display: none` at `<= 900px`) and add a horizontal scroll wrapper for `.prose table`.
+- **Contrast & Accessibility:**
+  - Fix WCAG AA contrast on `--accent-color` (`#ea580c` / `#f97316`), `.btn-primary` white text, and dim code comments (`#5c6370` on `#0d1324`).
+  - Add `:focus-visible` styles, a skip-to-content link in `_layouts/default.html`, `type="button"` / `aria-label` on `#menu-toggle` & `#theme-toggle`, `aria-label` on `<nav>` landmarks, and fix `<h1>` → `<h3>` heading skip in `_layouts/projects.html`.
+- **Asset Loading:**
+  - Move Google Fonts `@import` from `assets/css/style.css` to `<link rel="preconnect">` + `<link rel="stylesheet">` in `_layouts/default.html` and prune unused font families/weights.
+  - Gate KaTeX CDN assets behind `{% if page.math %}` with SRI `integrity` attributes, and run `renderMathInElement` on `DOMContentLoaded` instead of `window.load`.
+
+## Content & Homepage
+
+- **Homepage & Post Fixes:**
+  - Align `index.md` hero copy (currently CV/PyTorch/TensorRT) with published C/C++20 CPU ML/HPC work, or add CV projects.
+  - Fix broken `https://github.com/skandanyal/Glacier.HPC/STREAM` link (missing `/tree/main/` or `/blob/main/`) and remove the obsolete Medium-era GitHub LaTeX note in `_posts/2026-03-26-gb4.md`.
