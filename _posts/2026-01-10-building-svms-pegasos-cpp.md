@@ -73,18 +73,13 @@ Glacier defaults to using half of the available hardware threads. Limiting threa
 
 The classifier model showed **4–10× faster training** compared to scikit-learn in local tests.
 
-![Benchmark result]({{ '/assets/blog3/benchmark_result.png' | relative-url }}) 
+![Benchmark result]({{ '/assets/blog3/benchmark_result.png' | relative_url }})
 
 Crucially, these comparisons are not strictly apples-to-apples due to differences in convergence criteria, memory layouts, and learning rate scheduling.
 
 ### Underfitting on "Give Me Some Credit"
 
-Both implementations underfit on the "Give Me Some Credit" dataset.
-
-![sklearn confusion matrix]({{ '/assets/blog3/sklearn_matrix.jpeg' | relative-url }})    
-![Glacier.ML confusion matrix]({{ '/assets/blog3/glacier_matrix.jpeg' | relative-url }})     
-
-This is evidenced by poor recall on minority classes and overlapping confusion matrices. This occurs because the data requires a non-linear decision surface, which a strictly linear SVM cannot resolve without kernel expansion or feature engineering. This behavior is expected.
+Both implementations underfit on the "Give Me Some Credit" dataset. This is evidenced by poor recall on minority classes and overlapping confusion matrices. This occurs because the data requires a non-linear decision surface, which a strictly linear SVM cannot resolve without kernel expansion or feature engineering. This behavior is expected.
 
 
 ## Architectural Decisions

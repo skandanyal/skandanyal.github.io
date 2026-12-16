@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Home
+description: Systems, ML, and computer vision engineer building high-performance C++20 and deep learning software.
 ---
 
 <div class="container">

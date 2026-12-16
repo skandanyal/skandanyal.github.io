@@ -23,15 +23,14 @@ The logistic regression implementation has been trained, tested, and validated o
 - Pima Indians Diabetes Dataset (768 × 9)
 - Wisconsin Diagnostic Breast Cancer Dataset (569 × 32)
 
-![Confusion matrix 1]({{ '/assets/blog1/Pasted_image_2.png' | relative_url }})
-![Confusion matrix 2]({{ '/assets/blog1/Pasted_image_3.png' | relative_url }})
-
-<< The above mentioned diagrams were lost due to technical reasons >>
-Confusion matrices for the datasets Pima Indians Diabetes Database and Wisconsin Cancer Diagnostic Dataset respectively
-Press enter or click to view image in full size
+<div class="admonition note">
+  Confusion matrix plots for the Pima Indians Diabetes and Wisconsin Breast Cancer benchmarks were lost in migration from the original draft, though the training-time comparison against scikit-learn is preserved below.
+</div>
 
 ![Comparison]({{ '/assets/blog1/glacier_vs_scikitlearn.png' | relative_url }})
-Benchmarking training time of Glacier’s Logistic Regression against Scikit-learn’s Logistic Regression
+
+*Benchmarking training time of Glacier’s Logistic Regression against Scikit-learn’s Logistic Regression.*
+
 Evaluation metrics and training times were benchmarked against scikit-learn's logistic regression. Despite lacking explicit optimization and parallelism, Glacier.ML achieved comparable accuracy and training speed in these tests.
 
 This implementation highlighted low-level numerical stability challenges, such as floating-point underflow, which are typically managed behind the scenes in higher-level ML libraries.
