@@ -5,30 +5,39 @@
   color-scheme: light dark;
 }
 
-/* Light Theme Variables */
+/* Light (Sage) Theme Variables */
 :root[data-theme="light"] {
-  --bg-color: #faf9f6;
-  --text-color: #111111;
-  --text-body: #333333;
-  --text-muted: #555555;
-  --accent-color: #ea580c;
-  --border-color: #d4d4d4;
-  --border-light: #e5e5e5;
-  --code-bg: #f4f3ef;
-  --inline-code-bg: #eceae5;
-  --card-bg: #faf9f6;
-  --card-hover-border: #ea580c;
-  --button-hover-bg: #eceae5;
-  --toc-active-bg: #f4f3ef;
-  --callout-bg: #f4f3ef;
+  --bg-color: #abbab9;
+  --text-color: #3d3d3d;
+  --text-body: #3d3d3d;
+  --text-muted: #424a49;
+  --accent-color: #7c1d2c;
+  --border-color: #8b9b9a;
+  --border-light: #9aa9a8;
+  --code-bg: #9eaeac;
+  --inline-code-bg: #9eadaa;
+  --card-bg: #abbab9;
+  --card-hover-border: #7c1d2c;
+  --button-hover-bg: #9aa9a8;
+  --toc-active-bg: #9eaeac;
+  --callout-bg: #9eaeac;
+  --code-text: #2b2f2e;
+  --syntax-keyword: #6e1826;
+  --syntax-type: #5c300b;
+  --syntax-func: #183961;
+  --syntax-comment: #465250;
+  --syntax-string: #18452a;
+  --syntax-number: #692a0d;
+  --syntax-operator: #12474e;
+  --syntax-error: #7c1826;
 }
 
 /* Dark Theme Variables */
 :root[data-theme="dark"] {
   --bg-color: #060913;
-  --text-color: #f1f5f9;
-  --text-body: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-color: #c2c5ca;
+  --text-body: #a3a7ae;
+  --text-muted: #787d85;
   --accent-color: #f97316;
   --border-color: #1e293b;
   --border-light: #151e2e;
@@ -39,15 +48,24 @@
   --button-hover-bg: #151e2e;
   --toc-active-bg: #0d1324;
   --callout-bg: #0d1324;
+  --code-text: #abb2bf;
+  --syntax-keyword: #f8c555;
+  --syntax-type: #e5c07b;
+  --syntax-func: #61afef;
+  --syntax-comment: #5c6370;
+  --syntax-string: #98c379;
+  --syntax-number: #d19a66;
+  --syntax-operator: #56b6c2;
+  --syntax-error: #e06c75;
 }
 
 /* System-based fallback (defaults) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg-color: #060913;
-    --text-color: #f1f5f9;
-    --text-body: #cbd5e1;
-    --text-muted: #94a3b8;
+    --text-color: #c2c5ca;
+    --text-body: #a3a7ae;
+    --text-muted: #787d85;
     --accent-color: #f97316;
     --border-color: #1e293b;
     --border-light: #151e2e;
@@ -58,25 +76,43 @@
     --button-hover-bg: #151e2e;
     --toc-active-bg: #0d1324;
     --callout-bg: #0d1324;
+    --code-text: #abb2bf;
+    --syntax-keyword: #f8c555;
+    --syntax-type: #e5c07b;
+    --syntax-func: #61afef;
+    --syntax-comment: #5c6370;
+    --syntax-string: #98c379;
+    --syntax-number: #d19a66;
+    --syntax-operator: #56b6c2;
+    --syntax-error: #e06c75;
   }
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg-color: #faf9f6;
-    --text-color: #111111;
-    --text-body: #333333;
-    --text-muted: #555555;
-    --accent-color: #ea580c;
-    --border-color: #d4d4d4;
-    --border-light: #e5e5e5;
-    --code-bg: #f4f3ef;
-    --inline-code-bg: #eceae5;
-    --card-bg: #faf9f6;
-    --card-hover-border: #ea580c;
-    --button-hover-bg: #eceae5;
-    --toc-active-bg: #f4f3ef;
-    --callout-bg: #f4f3ef;
+    --bg-color: #abbab9;
+    --text-color: #3d3d3d;
+    --text-body: #3d3d3d;
+    --text-muted: #424a49;
+    --accent-color: #7c1d2c;
+    --border-color: #8b9b9a;
+    --border-light: #9aa9a8;
+    --code-bg: #9eaeac;
+    --inline-code-bg: #9eadaa;
+    --card-bg: #abbab9;
+    --card-hover-border: #7c1d2c;
+    --button-hover-bg: #9aa9a8;
+    --toc-active-bg: #9eaeac;
+    --callout-bg: #9eaeac;
+    --code-text: #2b2f2e;
+    --syntax-keyword: #6e1826;
+    --syntax-type: #5c300b;
+    --syntax-func: #183961;
+    --syntax-comment: #465250;
+    --syntax-string: #18452a;
+    --syntax-number: #692a0d;
+    --syntax-operator: #12474e;
+    --syntax-error: #7c1826;
   }
 }
 
@@ -757,7 +793,7 @@ hr.subtle-hr {
 .prose pre {
   margin-bottom: 1.5em;
   border: 1px solid var(--border-color);
-  background-color: #0d1324; /* Rouge Dark Theme (Always Dark) */
+  background-color: var(--code-bg);
   padding: 1rem;
   overflow-x: auto;
   position: relative; /* For copy button */
@@ -771,13 +807,13 @@ hr.subtle-hr {
   border: none;
   padding: 0;
   border-radius: 0;
-  color: #abb2bf;
+  color: var(--code-text);
 }
 
-/* Rouge Dark Theme Highlighting (Always Dark) */
+/* Rouge Theme-Aware Highlighting */
 .highlight, pre.highlight {
-  background-color: #0d1324 !important;
-  color: #abb2bf !important;
+  background-color: var(--code-bg) !important;
+  color: var(--code-text) !important;
   font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace !important;
   font-size: 0.8rem !important;
   line-height: 1.45 !important;
@@ -785,14 +821,14 @@ hr.subtle-hr {
 }
 
 /* Rouge Tokens mapping */
-.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: #f8c555 !important; }
-.highlight .kt, .highlight .nc, .highlight .nd, .highlight .nt { color: #e5c07b !important; }
-.highlight .nf, .highlight .fm, .highlight .na, .highlight .nb { color: #61afef !important; }
-.highlight .c, .highlight .c1, .highlight .cm { color: #5c6370 !important; font-style: italic !important; }
-.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr { color: #98c379 !important; }
-.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il, .highlight .mb, .highlight .mx { color: #d19a66 !important; }
-.highlight .o, .highlight .ow { color: #56b6c2 !important; }
-.highlight .err { color: #e06c75 !important; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr { color: var(--syntax-keyword) !important; }
+.highlight .kt, .highlight .nc, .highlight .nd, .highlight .nt { color: var(--syntax-type) !important; }
+.highlight .nf, .highlight .fm, .highlight .na, .highlight .nb { color: var(--syntax-func) !important; }
+.highlight .c, .highlight .c1, .highlight .cm { color: var(--syntax-comment) !important; font-style: italic !important; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr { color: var(--syntax-string) !important; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il, .highlight .mb, .highlight .mx { color: var(--syntax-number) !important; }
+.highlight .o, .highlight .ow { color: var(--syntax-operator) !important; }
+.highlight .err { color: var(--syntax-error) !important; }
 
 /* Admonitions styling */
 .admonition {

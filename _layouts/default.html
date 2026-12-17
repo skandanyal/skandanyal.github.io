@@ -13,7 +13,11 @@
   <meta name="color-scheme" content="light dark">
   <script>
     (function() {
-      const t = localStorage.getItem("color-scheme");
+      let t = localStorage.getItem("color-scheme");
+      if (t === "sage") {
+        t = "light";
+        localStorage.setItem("color-scheme", "light");
+      }
       if (t === "dark" || t === "light") {
         document.documentElement.setAttribute("data-theme", t);
       }
@@ -67,8 +71,8 @@
       function updateLabel(theme) {
         if (!btn) return;
         if (theme === "dark") btn.textContent = "Theme: Dark";
-        else if (theme === "light") btn.textContent = "Theme: Light";
-        else btn.textContent = mq.matches ? "Theme: Dark (Auto)" : "Theme: Light (Auto)";
+        else if (theme === "light") btn.textContent = "Theme: Sage";
+        else btn.textContent = mq.matches ? "Theme: Dark (Auto)" : "Theme: Sage (Auto)";
       }
 
       updateLabel(localStorage.getItem("color-scheme"));
