@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Home
-description: Systems, ML, and computer vision engineer building high-performance C++20 and deep learning software.
+description: Senior-year CSE (AI & ML) undergraduate focused on building high-performance numerical and computer vision infrastructure in C++20 and PyTorch.
 ---
 
 <div class="container">
@@ -9,7 +9,7 @@ description: Systems, ML, and computer vision engineer building high-performance
     <div class="hero-main">
       <h1 class="hero-name">Skandan C Yalagach</h1>
       <p class="hero-lead">
-        Systems, ML, and computer vision engineer building high-performance C++20 and deep learning software.
+        Senior-year CSE (AI &amp; ML) undergraduate focused on building high-performance numerical and computer vision infrastructure in C++20 and PyTorch.
       </p>
       <p class="hero-desc">
         I work across CPU-first numerical kernels, GPU-accelerated inference pipelines (TensorRT, ONNX Runtime), and computer vision using PyTorch and OpenCV for video analytics.
