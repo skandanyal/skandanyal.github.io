@@ -3,7 +3,7 @@ layout: post
 title: "Optimized k Nearest Neighbours: From Naive to Hardware-Aware"
 date: 2026-01-03
 tags: [kNN, Hardware optimization, Software optimizations]
-description: Implementated optimizations to kNN Regressor and Classifier models, observed 100x inference speed-ups compared to naive version.
+description: Implemented optimizations to kNN Regressor and Classifier models, observed 100x inference speed-ups compared to naive version.
 ---
 
 k-Nearest Neighbors (kNN) is a fundamental supervised machine learning algorithm. As a lazy 

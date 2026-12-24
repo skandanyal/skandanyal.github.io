@@ -12,7 +12,8 @@ description: Senior-year CSE (AI & ML) undergraduate focused on building high-pe
         Senior-year CSE (AI &amp; ML) undergraduate focused on building high-performance numerical and computer vision infrastructure in C++20 and PyTorch.
       </p>
       <p class="hero-desc">
-        I work across CPU-first numerical kernels, GPU-accelerated inference pipelines (TensorRT, ONNX Runtime), and computer vision using PyTorch and OpenCV for video analytics.
+        I work across CPU-first numerical kernels, GPU-accelerated inference pipelines (TensorRT, ONNX Runtime), and computer vision using PyTorch and OpenCV for video analytics. <br>
+        Still perfecting my cup of tea. 🫖
       </p>
 
       <dl class="hero-meta" aria-label="Profile overview">
@@ -36,9 +37,9 @@ description: Senior-year CSE (AI & ML) undergraduate focused on building high-pe
       </div>
 
       <nav class="hero-links" aria-label="External profiles">
-        <a href="https://github.com/skandanyal" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/skandan-cy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:skandan.cyal@gmail.com">Email</a>
+        <a href="https://github.com/skandanyal" target="_blank" rel="noopener noreferrer">GitHub{% include ext-arrow.html %}</a>
+        <a href="https://linkedin.com/in/skandan-cy/" target="_blank" rel="noopener noreferrer">LinkedIn{% include ext-arrow.html %}</a>
+        <a href="mailto:skandan.cyal@gmail.com">Email{% include ext-arrow.html %}</a>
       </nav>
     </div>
 
@@ -58,7 +59,7 @@ description: Senior-year CSE (AI & ML) undergraduate focused on building high-pe
       <article class="home-project-card">
         <div class="home-project-top">
           <h3 class="project-name">Glacier.ML</h3>
-          <a href="https://github.com/skandanyal/Glacier.ML" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/skandanyal/Glacier.ML" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub{% include ext-arrow.html %}</a>
         </div>
         <p class="project-desc">
           A C++20 numerical algorithms and machine learning library engineered for multi-core CPU performance and modular kernel design.
@@ -74,7 +75,7 @@ description: Senior-year CSE (AI & ML) undergraduate focused on building high-pe
       <article class="home-project-card">
         <div class="home-project-top">
           <h3 class="project-name">Glacier.HPC</h3>
-          <a href="https://github.com/skandanyal/Glacier.HPC" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/skandanyal/Glacier.HPC" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub{% include ext-arrow.html %}</a>
         </div>
         <p class="project-desc">
           Profiling, benchmarking, and roofline characterization of supervised ML numerical kernels on consumer-grade hardware.
@@ -93,8 +94,8 @@ description: Senior-year CSE (AI & ML) undergraduate focused on building high-pe
             <a href="{{ '/projects/EdgeStream/' | relative_url }}">EdgeStream</a>
           </h3>
           <div class="home-project-links">
-            <a href="{{ '/projects/EdgeStream/' | relative_url }}" class="project-ext-link">Explore</a>
-            <a href="https://github.com/skandanyal/EdgeStream" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="{{ '/projects/EdgeStream/' | relative_url }}" class="project-ext-link">Explore{% include ext-arrow.html %}</a>
+            <a href="https://github.com/skandanyal/EdgeStream" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub{% include ext-arrow.html %}</a>
           </div>
         </div>
         <p class="project-desc">

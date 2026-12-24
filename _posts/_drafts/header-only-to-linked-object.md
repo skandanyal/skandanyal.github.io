@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Porting from Header-Only to Linked-Object Architecture"
-data: 2026-02-17 
+date: 2026-02-17 
 --- 
 
 Glacier.ML began with a Simple Linear Regression model learnt from the NPTEL course "Applied 

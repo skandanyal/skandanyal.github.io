@@ -19,10 +19,10 @@ layout: default
           </h3>
           <div class="home-project-links">
             {% if proj.writeup %}
-              <a href="{{ proj.url | relative_url }}" class="project-ext-link">Explore</a>
+              <a href="{{ proj.url | relative_url }}" class="project-ext-link">Explore{% include ext-arrow.html %}</a>
             {% endif %}
             {% if proj.github_url %}
-              <a href="{{ proj.github_url }}" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="{{ proj.github_url }}" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub{% include ext-arrow.html %}</a>
             {% endif %}
           </div>
         </div>

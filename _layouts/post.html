@@ -40,6 +40,17 @@ layout: default
     const tocContainer = document.getElementById("toc-container");
     const tocList = document.getElementById("toc-list");
     const proseContent = document.querySelector(".prose");
+    if (proseContent) {
+      const arrowSvg = '<svg class="link-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 19L19 5M19 5H8M19 5V16"/></svg>';
+      proseContent.querySelectorAll("a[href]").forEach(function (link) {
+        const href = link.getAttribute("href") || "";
+        const text = link.textContent.trim().toLowerCase();
+        if (href.includes("github.com") || text === "explore" || text.startsWith("explore ")) {
+          link.classList.add("has-link-arrow");
+          link.insertAdjacentHTML("beforeend", arrowSvg);
+        }
+      });
+    }
     if (!tocContainer || !tocList || !proseContent) return;
 
     const headings = Array.from(proseContent.querySelectorAll("h2, h3"));

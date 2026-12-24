@@ -20,7 +20,7 @@ layout: default
             <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
           {% endif %}
           {% if page.github_url %}
-            {% if page.date %} &bull; {% endif %}<a href="{{ page.github_url }}" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            {% if page.date %} &bull; {% endif %}<a href="{{ page.github_url }}" class="project-ext-link" target="_blank" rel="noopener noreferrer">GitHub{% include ext-arrow.html %}</a>
           {% endif %}
         </div>
         {% if page.tech %}

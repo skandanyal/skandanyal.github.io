@@ -340,12 +340,8 @@ main {
   pointer-events: auto;
 }
 
-.back-to-top-nav {
-  margin-bottom: 0;
-}
-
+.back-to-top-nav,
 .back-to-top-btn {
-  margin-left: auto;
   background: none;
   border: 1px solid var(--border-color);
   color: var(--text-muted);
@@ -354,13 +350,24 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.35rem 0.7rem;
+  margin-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   cursor: pointer;
+  text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
+.back-to-top-btn {
+  margin-left: auto;
+}
+
+.back-to-top-nav:hover,
 .back-to-top-btn:hover {
   color: var(--accent-color);
   border-color: var(--accent-color);
+  text-decoration: none;
 }
 
 /* Generic Centered Page Layout (Single Column) */
@@ -473,6 +480,9 @@ main {
 }
 
 .hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
   font-weight: 500;
@@ -481,6 +491,16 @@ main {
   border-bottom: 1px solid color-mix(in srgb, var(--accent-color) 40%, transparent);
   padding-bottom: 0.12rem;
   transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.link-arrow {
+  flex-shrink: 0;
+}
+
+.prose a.has-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
 }
 
 .hero-links a:hover {
@@ -630,6 +650,9 @@ main {
 }
 
 .project-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.75rem;
   font-weight: 500;
