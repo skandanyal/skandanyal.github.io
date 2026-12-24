@@ -21,10 +21,9 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-github-metadata
+  - jekyll-sitemap
 
 exclude:
-  - TODO.md
-  - AGENTS.md
   - Gemfile
   - Gemfile.lock
 
