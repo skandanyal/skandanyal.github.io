@@ -104,3 +104,12 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 
 - Project-specific agent skills live under `.agents/skills/` (e.g., `.agents/skills/frontend-design/SKILL.md`).
 - When a task matches a skill in `.agents/skills/` (such as UI, layout, or styling work), read and follow that skill's `SKILL.md` instructions alongside the theme, typography, and Jekyll rules in this file.
+
+## Plot & Figure Guidelines
+
+Because `.prose` columns are constrained to `65ch` (~650 px on desktop), multi-subplot figures shrink text below legible sizes. Standardize all generated plots as follows:
+
+- **One chart per image:** Never pack side-by-side subplots into a single PNG; split multi-panel comparisons into separate single-panel figures.
+- **Standard dimensions & resolution:** `figsize=(8.5, 4.8)` for compact comparison charts (up to ~6 categories) or `figsize=(8.5, 6.0)`–`(8.5, 6.2)` for 10–12 row horizontal bar charts, saved at `dpi=200` (~1700 px wide).
+- **Minimum font sizes (matplotlib):** Title `13.5 pt` bold, axis labels `11.5 pt`, tick/legend labels `10.5 pt`, and bar value annotations `>= 9.5–10 pt`.
+- **Visual check:** Always inspect generated PNGs with `read_file` before embedding to verify zero overlapping labels or clipped text.

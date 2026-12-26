@@ -923,12 +923,24 @@ hr.subtle-hr {
 }
 
 /* Tables in Prose */
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1.5rem;
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 1.5rem;
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: 0.95rem;
+}
+
+.table-wrap table {
+  margin-bottom: 0;
 }
 
 .prose th, .prose td {

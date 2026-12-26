@@ -99,11 +99,13 @@ description: Senior-year CSE (AI & ML) undergraduate focused on building high-pe
           </div>
         </div>
         <p class="project-desc">
-          Asynchronous C++20 edge video analytics engine with a bounded drop-oldest ring buffer, 3-tier TensorRT/CUDA/CPU fallback inference, and SQLite3 telemetry.
+          Asynchronous C++20 edge video analytics engine with a bounded drop-oldest ring buffer, 3-tier TensorRT/CUDA/CPU fallback inference (YOLOv8 &amp; RT-DETR-l), ByteTrack + Kalman Filter tracking, and async SQLite3 WAL telemetry.
         </p>
         <div class="card-tech">
           <span class="tech-tag">C++20</span>
           <span class="tech-tag">YOLO</span>
+          <span class="tech-tag">RT-DETR</span>
+          <span class="tech-tag">ByteTrack</span>
           <span class="tech-tag">OpenCV</span>
           <span class="tech-tag">ONNXRuntime</span>
           <span class="tech-tag">TensorRT</span>
