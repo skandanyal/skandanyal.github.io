@@ -3,6 +3,7 @@
 /* Color Schemes and Variables */
 :root {
   color-scheme: light dark;
+  --highlight-color: var(--accent-color);
 }
 
 /* Light (Sage) Theme Variables */
@@ -66,7 +67,8 @@
   --text-color: #1e2433;
   --text-body: #2f3647;
   --text-muted: #4d566b;
-  --accent-color: #f4616b;
+  --accent-color: #be2533;
+  --highlight-color: #f4616b;
   --border-color: #bcc3d4;
   --border-light: #cdd3e2;
   --code-bg: #cfd5e3;
@@ -394,7 +396,7 @@ main {
 .back-to-top-nav:hover,
 .back-to-top-btn:hover {
   color: var(--accent-color);
-  border-color: var(--accent-color);
+  border-color: var(--highlight-color);
   text-decoration: none;
 }
 
@@ -410,7 +412,7 @@ main {
   font-size: clamp(2.2rem, 4vw, 3rem);
   font-weight: 400;
   letter-spacing: 0.02em;
-  border-left: 3px solid var(--accent-color);
+  border-left: 3px solid var(--highlight-color);
   padding-left: 0.75rem;
   margin-top: 0;
   margin-bottom: 0.55rem;
@@ -533,7 +535,7 @@ main {
 
 .hero-links a:hover {
   color: var(--accent-color);
-  border-color: var(--accent-color);
+  border-color: var(--highlight-color);
   opacity: 0.85;
   text-decoration: none;
 }
@@ -1120,7 +1122,7 @@ hr.subtle-hr {
 }
 
 .btn:hover {
-  border-color: var(--accent-color);
+  border-color: var(--highlight-color);
   color: var(--text-color);
   background-color: var(--button-hover-bg);
   text-decoration: none;
