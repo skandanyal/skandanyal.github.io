@@ -59,9 +59,37 @@
   --syntax-error: #e06c75;
 }
 
+/* Frost Theme Variables */
+:root[data-theme="frost"] {
+  color-scheme: light;
+  --bg-color: #dde1ec;
+  --text-color: #1e2433;
+  --text-body: #2f3647;
+  --text-muted: #4d566b;
+  --accent-color: #f4616b;
+  --border-color: #bcc3d4;
+  --border-light: #cdd3e2;
+  --code-bg: #cfd5e3;
+  --inline-code-bg: #c7cde0;
+  --card-bg: #dde1ec;
+  --card-hover-border: #f4616b;
+  --button-hover-bg: #c7cde0;
+  --toc-active-bg: #cfd5e3;
+  --callout-bg: #cfd5e3;
+  --code-text: #1e2433;
+  --syntax-keyword: #b82e3b;
+  --syntax-type: #7c4d12;
+  --syntax-func: #1d4ed8;
+  --syntax-comment: #5c667d;
+  --syntax-string: #166534;
+  --syntax-number: #9a3412;
+  --syntax-operator: #0f766e;
+  --syntax-error: #be123c;
+}
+
 /* System-based fallback (defaults) */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not([data-theme="frost"]) {
     --bg-color: #060913;
     --text-color: #c2c5ca;
     --text-body: #a3a7ae;
@@ -89,7 +117,7 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
+  :root:not([data-theme="dark"]):not([data-theme="frost"]) {
     --bg-color: #abbab9;
     --text-color: #3d3d3d;
     --text-body: #3d3d3d;

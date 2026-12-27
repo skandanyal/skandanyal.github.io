@@ -18,7 +18,7 @@
         t = "light";
         localStorage.setItem("color-scheme", "light");
       }
-      if (t === "dark" || t === "light") {
+      if (t === "dark" || t === "light" || t === "frost") {
         document.documentElement.setAttribute("data-theme", t);
       }
     })();
@@ -72,15 +72,18 @@
         if (!btn) return;
         if (theme === "dark") btn.textContent = "Theme: Dark";
         else if (theme === "light") btn.textContent = "Theme: Sage";
+        else if (theme === "frost") btn.textContent = "Theme: Frost";
         else btn.textContent = mq.matches ? "Theme: Dark (Auto)" : "Theme: Sage (Auto)";
       }
 
       updateLabel(localStorage.getItem("color-scheme"));
 
       if (btn) {
+        const themes = ["light", "dark", "frost"];
         btn.addEventListener("click", function () {
           const current = root.getAttribute("data-theme") || (mq.matches ? "dark" : "light");
-          const next = current === "dark" ? "light" : "dark";
+          const idx = themes.indexOf(current);
+          const next = themes[(idx + 1) % themes.length];
           root.setAttribute("data-theme", next);
           localStorage.setItem("color-scheme", next);
           updateLabel(next);
