@@ -4,37 +4,54 @@ Guidelines for coding agents working in `skandanyal.github.io`.
 
 ## Overview
 
-Personal portfolio, project showcase, and technical blog ("From Math to Machines") built with **Jekyll** (`kramdown` + `rouge` syntax highlighting) and deployed on GitHub Pages.
+Personal portfolio, project showcase, and technical blog ("From Math to Machines") built with **Jekyll** (`kramdown` + `rouge` syntax highlighting) and deployed to GitHub Pages via GitHub Actions.
 
 ## Build & Local Preview
 
 - **Build:** `bundle exec jekyll build` (outputs generated site to `_site/`).
-- **Local server:** `bundle exec jekyll serve --port 4000 --host 127.0.0.1`
-- **Verify changes:** Always run `bundle exec jekyll build` after editing layouts, includes, config, posts, or styles. Never edit `_site/` directly—it is generated output.
+- **Local server:** `bundle exec jekyll serve --port 4000 --host 127.0.0.1` (use `--host 0.0.0.0` for LAN/mobile preview).
+- **Verify changes:** Always run `bundle exec jekyll build` after editing layouts, includes, config, posts, projects, or styles. Never edit `_site/` directly—it is generated output.
+
+## Mandatory Agent Workflow: Checkpoints, File Structure & `[deploy]`
+
+- **Keep File Structure Updated:** Whenever you add, remove, rename, or move files or directories in this repository, you **must** explicitly update the **Repository Structure** tree in `.agents/AGENTS.md` to match.
+- **Compulsory Checkpoint Commits:** After completing and verifying a logical unit of work (once `bundle exec jekyll build` succeeds), you **must** commit your changes at that checkpoint so the repository always retains the latest working configuration of the site.
+- **Commit Structure & `[deploy]` Gate:**
+  - Deployment to GitHub Pages is **opt-in** via `.github/workflows/main.yml` (runs on `push` to `main` or manual `workflow_dispatch`).
+  - **Without `[deploy]`:** Standard checkpoint commits (e.g., `Update EdgeStream benchmarks` or `Refine mobile table styles`) push to `main` without triggering a live site deployment.
+  - **With `[deploy]`:** Append `[deploy]` to the head commit message (e.g., `Publish new blog post [deploy]`) when you want GitHub Actions (`actions/jekyll-build-pages@v1` → `actions/deploy-pages@v4`) to build and publish the site live. Note: the workflow checks `github.event.head_commit.message`, so `[deploy]` must be in the latest pushed commit.
 
 ## Repository Structure
 
 ```text
 .
+├── .agents/
+│   ├── AGENTS.md
+│   └── skills/
+│       └── frontend-design/
+│           └── SKILL.md
 ├── .github/
-│   └── dependabot.yml
+│   ├── dependabot.yml
+│   └── workflows/
+│       └── main.yml
 ├── _includes/
-│   ├── footer.html
-│   └── header.html
+│   ├── ext-arrow.html
+│   ├── header.html
+│   └── toc-script.html
 ├── _layouts/
 │   ├── blogs.html
 │   ├── default.html
-│   ├── page.html
 │   ├── post.html
 │   ├── project.html
 │   └── projects.html
 ├── _posts/
 │   ├── _drafts/
-│   │   └── header-only-to-linked-object.md
-│   ├── 2025-12-15-gb1.md
-│   ├── 2026-01-03-gb2.md
-│   ├── 2026-01-10-gb3.md
-│   ├── 2026-03-26-gb4.md
+│   │   ├── header-only-to-linked-object.md
+│   │   └── llm_usage.md
+│   ├── 2025-12-15-cpp20-numerical-algorithms-library.md
+│   ├── 2026-01-03-optimized-knn-hardware-aware.md
+│   ├── 2026-01-10-building-svms-pegasos-cpp.md
+│   ├── 2026-03-26-roofline-models.md
 │   └── site-writing-reference.md
 ├── assets/
 │   ├── blog1/
@@ -47,47 +64,62 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 │   │   └── roofline_plot.png
 │   ├── css/
 │   │   └── style.css
+│   ├── edgestream/
+│   │   ├── cats_recording.gif
+│   │   ├── edgestream_frame_drops.png
+│   │   ├── edgestream_iou_vs_bytetrack.png
+│   │   ├── edgestream_queue_depth.png
+│   │   ├── edgestream_sqlite_speedup.png
+│   │   ├── edgestream_throughput_dense.png
+│   │   ├── edgestream_throughput_sparse.png
+│   │   └── traffic_recording.gif
 │   └── images/
 │       ├── catto.jpeg
 │       └── profile.jpg
 ├── blogs/
 │   └── index.md
 ├── projects/
+│   ├── EdgeStream.md
 │   ├── Glacier.HPC.md
 │   ├── Glacier.ML.md
+│   ├── Remote-Sensing-Scene-Classification.md
 │   └── index.md
 ├── _config.yml
 ├── .gitignore
 ├── .jekyllignore
-├── AGENTS.md
+├── .jekyll-metadata
 ├── favicon.svg
 ├── Gemfile
 ├── Gemfile.lock
 ├── index.md
 ├── README.md
-└── TODO.md
+└── run_agy.sh
 ```
 
 *(Generated/ignored directories such as `_site/`, `.jekyll-cache/`, and `.git/` are omitted.)*
 
 ## Conventions & Notes
 
-- **Configuration:** Site metadata, plugins (`jekyll-feed`, `jekyll-seo-tag`, `jekyll-github-metadata`), and `/blog/:title/` permalinks live in `_config.yml`.
-- **Styling & Themes:** Global styles live in `assets/css/style.css` using CSS custom properties for both light (`[data-theme="light"]`) and dark (`[data-theme="dark"]`) themes, plus `prefers-color-scheme` fallbacks. Preserve both theme blocks and use the existing variables (`--bg-color`, `--text-color`, `--text-body`, `--text-muted`, `--accent-color`, etc.).
-- **Typography:** Headings and UI copy use `IBM Plex Sans`; nav/eyebrow/buttons use `IBM Plex Mono`.
+- **Configuration:** Site metadata, plugins (`jekyll-feed`, `jekyll-seo-tag`, `jekyll-github-metadata`, `jekyll-sitemap`), and `/blog/:title/` permalinks live in `_config.yml`.
+- **Styling & Themes:** Global styles live in `assets/css/style.css` using CSS custom properties for both **Sage** (`[data-theme="light"]`: `#abbab9` bg, `#3d3d3d` text, `#7c1d2c` accent) and **Dark** (`[data-theme="dark"]`: `#060913` bg, `#c2c5ca`/`#a3a7ae`/`#787d85` text, `#f97316` accent), plus `prefers-color-scheme` fallbacks and theme-aware Rouge syntax tokens (`--code-bg`, `--code-text`, `--syntax-*`). Theme state is persisted in `localStorage` under `"color-scheme"` in `_layouts/default.html`.
+- **Typography:** Display titles use `Instrument Serif`; UI headings/cards use `IBM Plex Sans`; prose/admonitions use `Source Serif 4`; nav/eyebrows/buttons use `IBM Plex Mono`; code blocks and inline code use `JetBrains Mono`.
+- **Shared Includes:**
+  - `_includes/header.html`: Fixed top navbar, mobile menu toggle (`<= 900px`), and `#theme-toggle`.
+  - `_includes/ext-arrow.html`: Inline `11×11` diagonal `↗` SVG for GitHub, Explore, and external profile links.
+  - `_includes/toc-script.html`: Included by `_layouts/post.html` and `_layouts/project.html`; builds the desktop Table of Contents (`>= 1024px`), attaches `.has-link-arrow` to GitHub/Explore links in `.prose`, and wraps `.prose table` elements in `.table-wrap` for horizontal mobile scrolling.
 - **Posts:** Blog posts in `_posts/` follow Jekyll's `YYYY-MM-DD-title.md` naming convention; drafts live in `_posts/_drafts/`.
-- **Projects:** Individual project pages live in `projects/` and use the `project` layout; `projects/index.md` lists them.
+- **Projects:** Individual project pages live in `projects/` and use the `project` layout (`title`, `permalink`, `description`, `tech`, `github_url`, `date`, `order`, `writeup: true` to show the `Explore` link on `projects/index.md`).
 
 ## Framework Rules
 
 - **Jekyll & GitHub Pages:**
   - Use `kramdown` for Markdown and `rouge` for syntax highlighting (`_config.yml`).
-  - Only use plugins declared in `_config.yml` and `Gemfile` (`jekyll-feed`, `jekyll-seo-tag`, `jekyll-github-metadata`); do not add custom `_plugins/` that break GitHub Pages builds.
-  - Always use `{{ '...' | relative_url }}` for internal links and asset paths in `_layouts/` and `_includes/`.
+  - Only use plugins declared in `_config.yml` and `Gemfile` (`jekyll-feed`, `jekyll-seo-tag`, `jekyll-github-metadata`, `jekyll-sitemap`); do not add custom `_plugins/` that break GitHub Pages builds.
+  - Always use `{{ '...' | relative_url }}` for internal links and asset paths in `_layouts/`, `_includes/`, and Markdown pages.
   - `future: true` is enabled and the `notes` collection outputs to `/notes/:name/`.
 - **Post Front Matter:**
   - Include `layout: post`, `title`, `date` (`YYYY-MM-DD`), `tags` (e.g., `[tag1, tag2]`), and `description` (used for SEO metadata and post summaries).
-  - Store post-specific images under `assets/<blogN>/` (e.g., `assets/blog4/roofline_plot.png`).
+  - Store post-specific images under `assets/<blogN>/` (e.g., `assets/blog4/roofline_plot.png`) and project-specific media under `assets/<project>/`.
 
 ## Post Formatting Rules (per `_posts/site-writing-reference.md`)
 
