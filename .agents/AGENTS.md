@@ -101,7 +101,7 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 ## Conventions & Notes
 
 - **Configuration:** Site metadata, plugins (`jekyll-feed`, `jekyll-seo-tag`, `jekyll-github-metadata`, `jekyll-sitemap`), and `/blog/:title/` permalinks live in `_config.yml`.
-- **Styling & Themes:** Global styles live in `assets/css/style.css` using CSS custom properties for both **Sage** (`[data-theme="light"]`: `#abbab9` bg, `#3d3d3d` text, `#7c1d2c` accent) and **Dark** (`[data-theme="dark"]`: `#060913` bg, `#c2c5ca`/`#a3a7ae`/`#787d85` text, `#f97316` accent), plus `prefers-color-scheme` fallbacks and theme-aware Rouge syntax tokens (`--code-bg`, `--code-text`, `--syntax-*`). Theme state is persisted in `localStorage` under `"color-scheme"` in `_layouts/default.html`.
+- **Styling & Themes:** Global styles live in `assets/css/style.css` using CSS custom properties for **Sage** (`[data-theme="light"]`: `#abbab9` bg, `#3d3d3d` text, `#7c1d2c` accent), **Dark** (`[data-theme="dark"]`: `#060913` bg, `#c2c5ca`/`#a3a7ae`/`#787d85` text, `#f97316` accent), and **Frost** (`[data-theme="frost"]`: `#dde1ec` bg, `#1e2433` text, `#be2533` accent / `#f4616b` highlights), plus `prefers-color-scheme` fallbacks and theme-aware Rouge syntax tokens (`--code-bg`, `--code-text`, `--syntax-*`, `--highlight-color`). Theme state is persisted in `localStorage` under `"color-scheme"` in `_layouts/default.html`.
 - **Typography:** Display titles use `Instrument Serif`; UI headings/cards use `IBM Plex Sans`; prose/admonitions use `Source Serif 4`; nav/eyebrows/buttons use `IBM Plex Mono`; code blocks and inline code use `JetBrains Mono`.
 - **Shared Includes:**
   - `_includes/header.html`: Fixed top navbar, mobile menu toggle (`<= 900px`), and `#theme-toggle`.
