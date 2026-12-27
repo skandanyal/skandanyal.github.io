@@ -41,4 +41,6 @@ Gemfile.lock
 /_site
 /.jekyll-cache
 .jekyll-metadata
-note.md
+note.m
+run_agy.sh
+./run_agy.sh
