@@ -4,6 +4,7 @@ title: "Site Writing Reference"
 date: 2026-07-07
 tags: [reference, meta]
 description: A complete reference for every formatting feature supported on this site — admonitions, LaTeX, code blocks, tables, and everything in between.
+math: true
 ---
 
 This post documents every formatting construct the site supports. Use it as a reference when writing new posts.

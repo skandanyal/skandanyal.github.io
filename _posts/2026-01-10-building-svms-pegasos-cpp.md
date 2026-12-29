@@ -4,6 +4,7 @@ title: "Building SVMs from Scratch in C++: Glacier’s PEGASOS Implementation"
 date: 2026-01-10
 tags: [SVM, PEGASOS]
 description: Implemented PEGASOS SVM classifier and regression models in Glacier.ML - noted 4-10x performance speed-ups in training + inference times against Scikit-learn SGD.
+math: true
 ---
 
 Glacier.ML now includes working implementations of:

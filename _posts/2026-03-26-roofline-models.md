@@ -4,6 +4,7 @@ title: "Roofline Models: From Speculation to Modelling"
 date: 2026-03-26
 tags: [Roofline models, Device characterization]
 description: Performance modelling isn't just guess work. It is a science backed by iterative experimentation and evidence gained.
+math: true
 ---
 
 ## Understanding the Machine

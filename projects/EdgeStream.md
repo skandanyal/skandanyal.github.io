@@ -8,6 +8,7 @@ github_url: https://github.com/skandanyal/EdgeStream
 date: 2026-11-15
 order: 3
 writeup: true
+math: true
 ---
 
 ## Overview

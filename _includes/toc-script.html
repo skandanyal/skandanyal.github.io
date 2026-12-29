@@ -30,8 +30,10 @@
       return;
     }
 
+    const seenSlugs = Object.create(null);
+
     function slugify(text) {
-      return text
+      const base = text
         .toString()
         .toLowerCase()
         .trim()
@@ -39,7 +41,20 @@
         .replace(/[^\w\-]+/g, "")
         .replace(/\-\-+/g, "-")
         .replace(/^-+/, "")
-        .replace(/-+$/, "");
+        .replace(/-+$/, "") || "section";
+
+      if (!(base in seenSlugs)) {
+        seenSlugs[base] = 1;
+        return base;
+      }
+
+      let candidate;
+      do {
+        seenSlugs[base] += 1;
+        candidate = base + "-" + seenSlugs[base];
+      } while (candidate in seenSlugs);
+      seenSlugs[candidate] = 1;
+      return candidate;
     }
 
     let initialized = false;
@@ -50,7 +65,8 @@
       const scrollPosition = window.scrollY + 120;
       let activeHeading = headings[0];
       for (let i = 0; i < headings.length; i++) {
-        if (headings[i].offsetTop <= scrollPosition) {
+        const headingTop = headings[i].getBoundingClientRect().top + window.scrollY;
+        if (headingTop <= scrollPosition) {
           activeHeading = headings[i];
         } else {
           break;
@@ -70,6 +86,8 @@
       headings.forEach(function (heading) {
         if (!heading.id) {
           heading.id = slugify(heading.textContent);
+        } else if (!(heading.id in seenSlugs)) {
+          seenSlugs[heading.id] = 1;
         }
         const li = document.createElement("li");
         const a = document.createElement("a");
@@ -87,6 +105,6 @@
 
     buildTocIfDesktop();
     mq.addEventListener("change", buildTocIfDesktop);
-    window.addEventListener("scroll", updateActiveSection);
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
   });
 </script>

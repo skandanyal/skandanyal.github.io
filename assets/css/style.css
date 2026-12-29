@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap');
-
 /* Color Schemes and Variables */
 :root {
   color-scheme: light dark;
@@ -1346,5 +1344,146 @@ hr.subtle-hr {
 
   .navbar-menu.open {
     display: flex;
+  }
+}
+
+/* Focus-Visible Accessibility */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.navbar-brand:focus-visible,
+.navbar-menu a:focus-visible,
+#theme-toggle:focus-visible,
+.menu-toggle:focus-visible,
+.back-to-top-nav:focus-visible,
+.back-to-top-btn:focus-visible,
+.copy-code-btn:focus-visible,
+.mobile-toc-toggle:focus-visible {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 2px;
+}
+
+/* Anchor offset for fixed header */
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 5rem;
+}
+
+/* Code Copy Button */
+.code-block-wrap {
+  position: relative;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 2;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.highlight:hover .copy-code-btn,
+.code-block-wrap:hover .copy-code-btn,
+.copy-code-btn:focus-visible,
+.copy-code-btn.is-copied {
+  opacity: 1;
+}
+
+.copy-code-btn:hover {
+  color: var(--text-color);
+  border-color: var(--highlight-color);
+  background-color: var(--button-hover-bg);
+}
+
+.copy-code-btn.is-copied {
+  color: var(--highlight-color);
+  border-color: var(--highlight-color);
+}
+
+/* Mobile & Tablet Collapsible TOC (< 1024px) */
+.mobile-toc {
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--callout-bg);
+}
+
+.mobile-toc-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mobile-toc-toggle:hover {
+  background-color: var(--button-hover-bg);
+}
+
+.mobile-toc-chevron {
+  color: var(--accent-color);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.mobile-toc-list {
+  list-style: none;
+  padding: 0.25rem 0.9rem 0.8rem;
+  margin: 0;
+  border-top: 1px solid var(--border-light);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.85rem;
+}
+
+.mobile-toc-list[hidden] {
+  display: none;
+}
+
+.mobile-toc-list li {
+  margin-top: 0.45rem;
+  line-height: 1.35;
+}
+
+.mobile-toc-list a {
+  color: var(--text-muted);
+  display: block;
+  padding: 0.15rem 0;
+}
+
+.mobile-toc-list a:hover {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.mobile-toc-list a.toc-h3 {
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--border-light);
+  margin-left: 0.1rem;
+}
+
+@media (min-width: 1024px) {
+  .mobile-toc {
+    display: none;
   }
 }

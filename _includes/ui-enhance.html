@@ -1,0 +1,147 @@
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const proseContent = document.querySelector(".prose");
+    if (!proseContent) return;
+
+    function slugify(text) {
+      return text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/[^\w\-]+/g, "")
+        .replace(/\-\-+/g, "-")
+        .replace(/^-+/, "")
+        .replace(/-+$/, "");
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          resolve();
+        } catch (err) {
+          reject(err);
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      });
+    }
+
+    // 1. Code Copy Buttons for .prose pre / .highlight blocks
+    proseContent.querySelectorAll("pre").forEach(function (pre) {
+      const parent = pre.parentElement;
+      const host = parent && parent.classList.contains("highlight")
+        ? parent
+        : (function () {
+            if (parent && parent.classList.contains("code-block-wrap")) {
+              return parent;
+            }
+            const wrap = document.createElement("div");
+            wrap.className = "code-block-wrap";
+            pre.parentNode.insertBefore(wrap, pre);
+            wrap.appendChild(pre);
+            return wrap;
+          })();
+
+      if (host.querySelector(".copy-code-btn")) return;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-code-btn";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy code to clipboard");
+
+      let resetTimer = null;
+      btn.addEventListener("click", function () {
+        const codeEl = pre.querySelector("code") || pre;
+        const text = (codeEl.textContent || "").replace(/\n$/, "");
+        copyText(text).then(function () {
+          btn.textContent = "Copied";
+          btn.classList.add("is-copied");
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("is-copied");
+          }, 1800);
+        });
+      });
+
+      host.appendChild(btn);
+    });
+
+    // 2. Collapsible Mobile/Tablet (< 1024px) Table of Contents
+    const headings = Array.from(proseContent.querySelectorAll("h2, h3"));
+    if (headings.length > 0 && !document.getElementById("mobile-toc")) {
+      const nav = document.createElement("nav");
+      nav.className = "mobile-toc";
+      nav.id = "mobile-toc";
+      nav.setAttribute("aria-label", "Table of Contents");
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "mobile-toc-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", "mobile-toc-list");
+
+      const label = document.createElement("span");
+      label.className = "mobile-toc-label";
+      label.textContent = "Table of Contents";
+
+      const chevron = document.createElement("span");
+      chevron.className = "mobile-toc-chevron";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.textContent = "+";
+
+      toggle.appendChild(label);
+      toggle.appendChild(chevron);
+
+      const list = document.createElement("ul");
+      list.className = "mobile-toc-list";
+      list.id = "mobile-toc-list";
+      list.hidden = true;
+
+      headings.forEach(function (heading) {
+        if (!heading.id) {
+          heading.id = slugify(heading.textContent);
+        }
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.setAttribute("href", "#" + heading.id);
+        a.textContent = heading.textContent;
+        if (heading.tagName.toLowerCase() === "h3") {
+          a.classList.add("toc-h3");
+        }
+        a.addEventListener("click", function () {
+          list.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          chevron.textContent = "+";
+        });
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+
+      toggle.addEventListener("click", function () {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        const next = !expanded;
+        toggle.setAttribute("aria-expanded", String(next));
+        list.hidden = !next;
+        chevron.textContent = next ? "−" : "+";
+      });
+
+      nav.appendChild(toggle);
+      nav.appendChild(list);
+      proseContent.parentNode.insertBefore(nav, proseContent);
+    }
+  });
+</script>

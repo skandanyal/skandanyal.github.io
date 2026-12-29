@@ -37,7 +37,8 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
 ├── _includes/
 │   ├── ext-arrow.html
 │   ├── header.html
-│   └── toc-script.html
+│   ├── toc-script.html
+│   └── ui-enhance.html
 ├── _layouts/
 │   ├── blogs.html
 │   ├── default.html
@@ -107,6 +108,7 @@ Personal portfolio, project showcase, and technical blog ("From Math to Machines
   - `_includes/header.html`: Fixed top navbar, mobile menu toggle (`<= 900px`), and `#theme-toggle`.
   - `_includes/ext-arrow.html`: Inline `11×11` diagonal `↗` SVG for GitHub, Explore, and external profile links.
   - `_includes/toc-script.html`: Included by `_layouts/post.html` and `_layouts/project.html`; builds the desktop Table of Contents (`>= 1024px`), attaches `.has-link-arrow` to GitHub/Explore links in `.prose`, and wraps `.prose table` elements in `.table-wrap` for horizontal mobile scrolling.
+  - `_includes/ui-enhance.html`: Included by `_layouts/post.html` and `_layouts/project.html`; adds copy-to-clipboard buttons on code blocks and a collapsible mobile/tablet (`< 1024px`) Table of Contents.
 - **Posts:** Blog posts in `_posts/` follow Jekyll's `YYYY-MM-DD-title.md` naming convention; drafts live in `_posts/_drafts/`.
 - **Projects:** Individual project pages live in `projects/` and use the `project` layout (`title`, `permalink`, `description`, `tech`, `github_url`, `date`, `order`, `writeup: true` to show the `Explore` link on `projects/index.md`).
 
