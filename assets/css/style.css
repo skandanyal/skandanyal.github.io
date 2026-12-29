@@ -375,6 +375,7 @@ main {
   color: var(--text-muted);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
+  line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.35rem 0.7rem;
